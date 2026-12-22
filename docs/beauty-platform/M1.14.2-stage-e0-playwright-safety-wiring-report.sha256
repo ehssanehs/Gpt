@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e0-playwright-safety-wiring-report.md
+bytes: 18268
+sha256_local_report: 12672154e1116bf0ef6179c3990299313d798886b94b2ac064752de3c7d8d471
+sha1_github_blob: d97bde0fc0d5372f6970c4f7c19cb802f3799561
+sha256_raw_report: 12672154e1116bf0ef6179c3990299313d798886b94b2ac064752de3c7d8d471
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
