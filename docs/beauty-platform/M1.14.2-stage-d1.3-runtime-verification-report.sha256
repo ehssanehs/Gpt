@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-d1.3-runtime-verification-report.md
+bytes: 13205
+sha256_local_report: d71b9dedcdaa5e697783a1c72702fca3898ce103ea36f5aa1ad12697c1624273
+sha1_github_blob: e2449422f2da70b45afee46b2123cdcfd659fbdb
+sha256_raw_report: d71b9dedcdaa5e697783a1c72702fca3898ce103ea36f5aa1ad12697c1624273
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
