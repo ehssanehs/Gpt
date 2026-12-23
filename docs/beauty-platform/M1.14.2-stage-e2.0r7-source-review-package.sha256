@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r7-source-review-package.md
+bytes: 114599
+sha256_local_report: 0cc5521441a936d7d3148f430265d888239b92d8242f488007478d051b9a9350
+sha1_github_blob: 0799088575fe75420849ab0566f94d6a58771293
+sha256_raw_report: 0cc5521441a936d7d3148f430265d888239b92d8242f488007478d051b9a9350
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
