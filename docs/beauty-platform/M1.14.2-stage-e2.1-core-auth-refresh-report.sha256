@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.1-core-auth-refresh-report.md
+bytes: 11695
+sha256_local_report: 588a27043c27f412fd4f82e6d9a8f4273d86dfb21f8dc01d4c5efa6f14a05376
+sha1_github_blob: 602d63d0f09300a8d5a5e49e5a3b83addc1ac808
+sha256_raw_report: 588a27043c27f412fd4f82e6d9a8f4273d86dfb21f8dc01d4c5efa6f14a05376
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
