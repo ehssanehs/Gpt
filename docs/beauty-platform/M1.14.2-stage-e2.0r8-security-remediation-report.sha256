@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r8-security-remediation-report.md
+bytes: 46484
+sha256_local_report: d92804d926151a4cb960948c98b064c3b6ca3933a89b39f388929a711415ba42
+sha1_github_blob: 3436952b5faba2f35594a750d0d2492aa055ef85
+sha256_raw_report: d92804d926151a4cb960948c98b064c3b6ca3933a89b39f388929a711415ba42
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
