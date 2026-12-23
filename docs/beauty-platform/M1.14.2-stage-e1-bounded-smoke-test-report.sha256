@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e1-bounded-smoke-test-report.md
+bytes: 10751
+sha256_local_report: 33f759904c461fccb4dfb8cf88e16913c8056899e2a0aa460c4f3ecabc258ecc
+sha1_github_blob: 918287f4ed0ac9d28af1f780e82d8ed57f75986b
+sha256_raw_report: 33f759904c461fccb4dfb8cf88e16913c8056899e2a0aa460c4f3ecabc258ecc
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
