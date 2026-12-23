@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r1-minimal-recovery-runtime-audit.md
+bytes: 20183
+sha256_local_report: 82c448a6f65a24ff8ea7489ff739e1357752d9b8fc69ef730e28623f7c2b12ba
+sha1_github_blob: dc9bc04e96952651dc4b1ff2e0619bba8f4c7631
+sha256_raw_report: 82c448a6f65a24ff8ea7489ff739e1357752d9b8fc69ef730e28623f7c2b12ba
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
