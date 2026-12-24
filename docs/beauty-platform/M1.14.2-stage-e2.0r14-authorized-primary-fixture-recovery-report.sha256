@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r14-authorized-primary-fixture-recovery-report.md
+bytes: 9587
+sha256_local_report: 5cd49af64c8c6cbd4df11818651b61721ef74bb30dbd762678b7a3b5a8b3d9f0
+sha1_github_blob: 54d3bda4056cf41d163b7ea313d478b43ace2ba0
+sha256_raw_report: 5cd49af64c8c6cbd4df11818651b61721ef74bb30dbd762678b7a3b5a8b3d9f0
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
