@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r27-deadline-and-descriptor-cleanup-remediation-report.md
+bytes: 42752
+sha256_local_report: e4fd10080bd13dccd7a5736516c76ecea76c20ed0d981d56557ad0ec54ea53ce
+sha1_github_blob: bee04ad9209e58523fb5e9330bc405e374d05710
+sha256_raw_report: e4fd10080bd13dccd7a5736516c76ecea76c20ed0d981d56557ad0ec54ea53ce
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
