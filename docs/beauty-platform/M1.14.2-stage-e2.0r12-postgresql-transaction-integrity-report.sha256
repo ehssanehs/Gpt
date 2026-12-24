@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r12-postgresql-transaction-integrity-report.md
+bytes: 12899
+sha256_local_report: 5812ba14c84e1ec1f499fda9cdb41c735826ec5de191ce91beef37956c454b58
+sha1_github_blob: e43a00f8d1dde49b7db29266ae26f93e2f0e2996
+sha256_raw_report: 5812ba14c84e1ec1f499fda9cdb41c735826ec5de191ce91beef37956c454b58
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
