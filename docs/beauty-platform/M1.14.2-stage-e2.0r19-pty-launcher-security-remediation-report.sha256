@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r19-pty-launcher-security-remediation-report.md
+bytes: 12228
+sha256_local_report: a4827880d38ee29b0fb26cc40729580157d638ec4bdd2d88ac6d7620bcf71007
+sha1_github_blob: 855ea3421de024eff1c38428efaf8ceb17c7a065
+sha256_raw_report: a4827880d38ee29b0fb26cc40729580157d638ec4bdd2d88ac6d7620bcf71007
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
