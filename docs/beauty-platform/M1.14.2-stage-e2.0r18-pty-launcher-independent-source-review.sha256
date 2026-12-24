@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r18-pty-launcher-independent-source-review.md
+bytes: 18835
+sha256_local_report: 34ca7158e3315b4d74510bb92a3eb3a048721e091d48ca4aa4a55dfd13869269
+sha1_github_blob: 8e6dbbb55e9613fdd9cb4ae474f52e8d4b55bcfc
+sha256_raw_report: 34ca7158e3315b4d74510bb92a3eb3a048721e091d48ca4aa4a55dfd13869269
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
