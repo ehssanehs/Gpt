@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r13-final-recovery-readiness-audit.md
+bytes: 15614
+sha256_local_report: 71ee2e4589345b81bfc441d400dda2388f584bbd21a9e8c3c94de626ec6837bf
+sha1_github_blob: fd628636beb116413841580d121ed1b0f75dd5ef
+sha256_raw_report: 71ee2e4589345b81bfc441d400dda2388f584bbd21a9e8c3c94de626ec6837bf
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
