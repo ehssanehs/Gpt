@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r34-minimal-dep0205-runtime-compatibility-fix-and-recovery-readiness-report.md
+bytes: 7320
+sha256_local_report: 5aaa8962676fa99d6af89843885abf1b61b555382350d2f3e44a1e1cdc485323
+sha1_github_blob: 8420e892e6d495e6d40087525856bd2e4f60d9aa
+sha256_raw_report: 5aaa8962676fa99d6af89843885abf1b61b555382350d2f3e44a1e1cdc485323
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
