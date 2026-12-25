@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r30-real-cli-compatibility-and-recovery-readiness-audit.md
+bytes: 22756
+sha256_local_report: cfae7cd6fdeba7830086ef46addf508b4997b5e73d1da9044b8d6842778e2e2d
+sha1_github_blob: 331f69894109b86a2d78c30cbc12c0b9d78cf15e
+sha256_raw_report: cfae7cd6fdeba7830086ef46addf508b4997b5e73d1da9044b8d6842778e2e2d
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
