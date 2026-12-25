@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.0r32-fail-closed-outcome-and-deadline-hardening-report.md
+bytes: 69417
+sha256_local_report: 1014d8b1ddc9f25ac4582c51b8b6bdad8494a3678a857d4a065cbb9398459329
+sha1_github_blob: 3b040df4117cfc530a17809fc405f123ce2d9730
+sha256_raw_report: 1014d8b1ddc9f25ac4582c51b8b6bdad8494a3678a857d4a065cbb9398459329
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
