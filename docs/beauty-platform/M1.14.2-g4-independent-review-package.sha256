@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g4-independent-review-package.md
+bytes: 18690
+sha256_local_report: 9e48328233501729a738cee92fd02f923e518e65dd7144cad322051df16d97bc
+sha1_github_blob: 2b0f48a2af51ad5a58539ad5f4cdd9570bba7fca
+sha256_raw_report: 9e48328233501729a738cee92fd02f923e518e65dd7144cad322051df16d97bc
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
