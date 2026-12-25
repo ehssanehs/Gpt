@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.1-integration-continuation-report.md
+bytes: 5750
+sha256_local_report: c74620c6649c117f0a62f0e377b68f5d8672eec92a94d92d582783f1773b6a51
+sha1_github_blob: 19319c3a9760e634a4a85ce2ac46f82b750cb87b
+sha256_raw_report: c74620c6649c117f0a62f0e377b68f5d8672eec92a94d92d582783f1773b6a51
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
