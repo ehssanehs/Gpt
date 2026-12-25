@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-stage-e2.1-real-authentication-e2e-execution-report.md
+bytes: 8609
+sha256_local_report: 387ba22f2305929856cdb207e12e00be334297eb95086a22d1eaea32f0a75357
+sha1_github_blob: f784423847ae95fad1b8e9f06f7f1f6ed2f37bd7
+sha256_raw_report: 387ba22f2305929856cdb207e12e00be334297eb95086a22d1eaea32f0a75357
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
