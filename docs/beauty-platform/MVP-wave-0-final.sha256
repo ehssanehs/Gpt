@@ -27,3 +27,7 @@ documents:
     bytes: 9105
     sha256: dcc7219467493ade070d6330c254b6768725952c454fba1e7184345eb19c52c3
     github_blob_sha1: bd6922b98561ab8eaef56449d9582c6d83875462
+  - path: docs/beauty-platform/MVP-wave-0-final-consistency-report.md
+    bytes: 10961
+    sha256: af6924ee158f561b141ecce0b3f93da495f10d9d8760f3f08841402a4a217d92
+    github_blob_sha1: 7d158faa0df422202ac52d3dc6659a6b30e211ac
