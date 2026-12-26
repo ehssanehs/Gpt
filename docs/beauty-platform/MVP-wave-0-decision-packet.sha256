@@ -1,0 +1,14 @@
+documents:
+  - path: docs/beauty-platform/MVP-wave-0-product-owner-decision-packet.md
+    bytes: 112844
+    sha256: 552fd9a5bbebb889068e208bba62173955836674d621aa4aec45079502fe6de9
+    sha1_github_blob: 15e9f356e4edc93136064a42dc81eb1338a51161
+    bytes: 13572
+    sha256: 3a26ae4368847112e0f437a340dff395aa65a496c241c539e5ccf4a703dd41d1
+    sha1_github_blob: 9db222dd2742f06f3cf74eaa44feb84c73fbc582
+  - path: docs/beauty-platform/MVP-wave-0-decision-summary.md
+    bytes: 13572
+    sha256: 3a26ae4368847112e0f437a340dff395aa65a496c241c539e5ccf4a703dd41d1
+    sha1_github_blob: 9db222dd2742f06f3cf74eaa44feb84c73fbc582
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
