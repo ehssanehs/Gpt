@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g9.5-final-commit-scope-audit-report.md
+bytes: 8162
+sha256_local_report: 45cfc0a4dcde13ca827a0da7a2801cdad43118693af0c634ef389d74b16078ce
+sha1_github_blob: 6028d061f13f6d7409c737013d6efb3d0ced9172
+sha256_raw_report: 45cfc0a4dcde13ca827a0da7a2801cdad43118693af0c634ef389d74b16078ce
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
