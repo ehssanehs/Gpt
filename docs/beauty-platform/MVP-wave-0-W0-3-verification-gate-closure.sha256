@@ -1,0 +1,9 @@
+manifest: docs/beauty-platform/MVP-wave-0-W0-3-verification-gate-closure.sha256
+scope: W0-3 verification gate closure report
+note: manifest does not self-reference its own hash; publication bytes are checked after commit
+verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
+documents:
+  - path: docs/beauty-platform/MVP-wave-0-W0-3-verification-gate-closure-report.md
+    bytes: 17748
+    sha256: f2cc55862481dec59c603d2b05925e37fe11239e089e3aa5eae85fd5b5a34857
+    github_blob_sha1: e844edbd2202976ef871a1fbc83e55de06cc3a76

@@ -4,7 +4,7 @@
 **Task:** documented W0-3 implementation and local validation: backup test CI wiring and M18 platform integration CI wiring, under the authorized Revision 4 W0-3 scope.  
 **Product repository:** `ehssanehs/beauty-platform` (local worktree `/root/beauty-platform-w0-3`, detached at `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5`); **no product commit or push was made**.  
 **Planning repository:** `ehssanehs/Gpt`, `docs/beauty-platform/`.  
-**Publication commit reference:** `PUBLICATION_COMMIT_PENDING` (added by this report's publication commit; final report/manifest update recorded in the immediately subsequent commit).  
+**Publication commit reference:** `e7dfa2bc7b58b0694d36b13dbcebfae8885c657f` (added by this report's publication commit; final report/manifest update recorded in the immediately subsequent commit).  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-verification-gate-closure.sha256`.  
 **Boundary:** documentation/CI-test wiring only; no product source, tests, migrations, infrastructure, runtime configuration, production credentials or CI execution was changed or triggered. No Wave 1 implementation, formal M1 entry, deployment, provider activation, destructive deletion or launch is authorized.
 
