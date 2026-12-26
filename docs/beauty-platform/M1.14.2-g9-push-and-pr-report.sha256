@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g9-push-and-pr-report.md
+bytes: 4608
+sha256_local_report: ccb6608a265b024c0983a8b717a8ab3e89c25278b7e1373d65c2bb21e38ef0eb
+sha1_github_blob: 83144ace811f7818cf38ea3081699523e6b69682
+sha256_raw_report: ccb6608a265b024c0983a8b717a8ab3e89c25278b7e1373d65c2bb21e38ef0eb
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
