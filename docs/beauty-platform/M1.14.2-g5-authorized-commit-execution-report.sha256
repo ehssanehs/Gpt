@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g5-authorized-commit-execution-report.md
+bytes: 6400
+sha256_local_report: e70203e3d389fb04c75ade31826a57d90765240d0e6fec95ba6aa6266388064c
+sha1_github_blob: 8287ce226532655dd6fc3fbb969f7c857b45c12e
+sha256_raw_report: e70203e3d389fb04c75ade31826a57d90765240d0e6fec95ba6aa6266388064c
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
