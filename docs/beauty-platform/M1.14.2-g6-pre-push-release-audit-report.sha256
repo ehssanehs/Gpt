@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g6-pre-push-release-audit-report.md
+bytes: 9237
+sha256_local_report: 6846e0d8e21d9311dc23071935414a2252be3db01dc2e6d112dbc842395cfebb
+sha1_github_blob: 1ca192934c14ab2a1b4dffc8cd2e7df8c6069786
+sha256_raw_report: 6846e0d8e21d9311dc23071935414a2252be3db01dc2e6d112dbc842395cfebb
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
