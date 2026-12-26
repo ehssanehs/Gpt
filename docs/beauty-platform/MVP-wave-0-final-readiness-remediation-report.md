@@ -6,9 +6,11 @@
 **Publication commit for the corrected decision packet, summary, execution plan, readiness report and manifest:** `acdd7b643a63955bb49aa57afa71a93162d39a5e`. This remediation report and the final manifest are published in the immediately subsequent commit.  
 **Boundary:** documentation-only; no product implementation, product repository change, CI dispatch/rerun, branch/commit/push/PR/merge/tag, Group 4 access or fixture-credential access. No Wave 1 implementation or production rollout is authorized by this report.
 
+**Final consistency note (UTC):** `2026-12-26T21:33:08Z`. This report is retained as the prior F-01/F-02 remediation record. The final consistency reconciliation (`MVP-wave-0-final-consistency-report.md`) removed remaining pre-decision/P1 wording; current W1-8 is mandatory P0 and customer-debt management is unauthorized.
+
 ## 1. F-01 — D-13 financial scope is mandatory MVP scope
 
-**Resolution:** W1-8 is reclassified from **P1** to **mandatory P0 MVP scope**, not optional, capacity-dependent or deferrable. D-13 Option A remains the approved decision and its complete scope is now explicit in W1-8, criterion 13, the readiness report and the decision summary:
+**Resolution:** W1-8 is **mandatory P0 MVP scope**, not optional, capacity-dependent or deferrable; the superseded pre-remediation classification is historical only. D-13 Option A remains the approved decision and its complete scope is now explicit in W1-8, criterion 13, the readiness report and the decision summary:
 
 - Operational income and expense records.
 - Amount, date, category and description.
@@ -23,13 +25,13 @@
 
 | Item | Previous | Revised |
 |---|---|---|
-| W1-8 classification | P1, capacity-dependent/deferrable | **P0, mandatory MVP, not deferrable** |
+| W1-8 classification | Superseded pre-remediation classification (historical; not current) | **P0, mandatory MVP, not deferrable** |
 | W1-8 effort | 5 days | **5 days retained** for the approved D-13 scope; reports/export now explicit, debt views removed |
 | Wave 1 P0 / P1 / total | 37–39 / 14.0 / 51–53 days | **42–44 / 9.0 / 51–53 days** |
 | Baseline P0 / P1 / total | 117.5 / 14.0 / 131.5 days | **122.5 / 9.0 / 131.5 days** |
 | Post-decision P0 / P1 / total | 121.5–123.5 / 14.0 / 135.5–137.5 days | **126.5–128.5 / 9.0 / 135.5–137.5 days** |
 
-The total engineering effort is unchanged because W1-8 remains a Wave 1 5-day item; only its mandatory priority and P0/P1 split changed. Dependencies (D-13, D-07 manual payments, W1-4 report definitions, D-06 attachment/retention), Wave 1 sequencing, release gate wording and §8 estimates were updated consistently. W1-8 must be accepted as P0 and cannot be deferred as P1.
+The total engineering effort is unchanged because W1-8 remains a Wave 1 5-day item; only its mandatory priority and P0/P1 split changed. Dependencies (D-13, D-07 manual payments, W1-4 report definitions, D-06 attachment/retention), Wave 1 sequencing, release gate wording and §8 estimates were updated consistently. W1-8 must be accepted as P0 and cannot be deferred.
 
 ## 2. F-02 — Limited independent work versus formal M1/Wave 1 entry
 

@@ -1,9 +1,11 @@
 # MVP Wave 0 Decision Package — Final Remediation Report
 
+> **HISTORICAL DOCUMENT — SUPERSEDED (RETAINED FOR TRACEABILITY ONLY).** This is the prior Wave 0 final remediation report from the pre-consolidation revision. It is not the current governing plan or current decision package. The current governing plan is `MVP-completion-execution-plan.md` **Revision 4**; the current decision package is the product-owner decision packet, decision summary and final readiness report updated through final consistency reconciliation. No implementation is authorized by this historical document.
+
 **Date (UTC):** `2026-12-26T19:38:21Z`  
 **Task:** documentation-only final remediation of the Wave 0 Product Owner Decision Packet and Decision Summary after ChatGPT’s independent review and explicit approval of the corrections.  
 **Documents remediated:** `MVP-wave-0-product-owner-decision-packet.md`, `MVP-wave-0-decision-summary.md`, `MVP-wave-0-decision-packet.sha256`.  
-**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md`, Revision 2.  
+**Governing plan at time of this historical report:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md`, Revision 2 (historical; current governing plan is Revision 4).  
 **Product baseline:** `ehssanehs/beauty-platform` `main` remains `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (tree `afdf07984a62bedfcdec813225a339479c3de454`); no product changes were made.  
 **Planning-only status:** no implementation is authorized; all D-01–D-16 decisions remain unresolved except the already-approved governing plan and the already-final Melipayamak provider selection (D-04 provider-selection portion only).
 

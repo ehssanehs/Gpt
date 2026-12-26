@@ -1,9 +1,9 @@
 # MVP Wave 0 — Product Owner Decision Summary
 
-**Date (UTC):** `2026-12-26T20:21:05Z`  
-**Revision:** Wave 0 consolidation plus F-01/F-02 final-readiness remediation — all 16 decisions APPROVED; D-13/W1-8 mandatory P0; limited work ≠ formal M1 entry.  
+**Date (UTC):** `2026-12-26T21:32:04Z`  
+**Revision:** Wave 0 consolidation plus F-01/F-02 final-readiness remediation and final consistency reconciliation — all 16 decisions APPROVED; D-13/W1-8 mandatory P0; customer-debt management excluded; limited work ≠ formal M1 entry.  
 **Status:** decisions approved; **implementation is not authorized**. Operational, legal, vendor and technical details listed below remain unresolved where stated.  
-**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md` (Revision 2 plus approved-decision consolidation).  
+**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md` (Revision 4 — governing plan; historical revisions remain in the plan history).  
 **Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (tree `afdf07984a62bedfcdec813225a339479c3de454`), existing CI run `51948729140` success; PR #74 merged at this commit.  
 **Detailed decision record:** `MVP-wave-0-product-owner-decision-packet.md`. **Readiness/traceability:** `MVP-wave-0-final-readiness-report.md`.  
 **Documentation-only:** no product source, tests, migrations, infrastructure, CI, branches, commits, PRs, tags or credentials were changed; no Group 4 file was inspected or modified.
@@ -111,7 +111,7 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 ### D-13 — Financial records and receipts — **APPROVED (Option A)**
 
 - **Product Owner-approved decision:** MVP includes operational income and expense records, amount, date, category, description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple export for accounting review. The product must not claim to issue legally compliant tax invoices or official fiscal documents.
-- **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic income/expense/operational-profit reports and simple accounting-review export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering. **W1-8 is mandatory P0 MVP scope (not P1/deferrable); customer-debt management views/features are not authorized by D-13 and are excluded.**
+- **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic income/expense/operational-profit reports and simple accounting-review export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering. **W1-8 is mandatory P0 MVP scope (not optional, capacity-dependent or deferrable); customer-debt management views/features are not authorized by D-13 and are excluded.**
 - **Unresolved operational details:** Expense categories/field enumerations and report/export format; attachment storage/retention; receipt layout and numbering; accounting-review requirements; tax/legal receipt treatment.
 - **Legal/compliance dependencies:** Financial-record retention, receipt/invoice/tax and privacy obligations; legal/finance review required before any tax or official-document claim.
 - **Explicitly unauthorized actions:** No claim of legally compliant tax invoices/official fiscal documents, no tax/fiscal engine, no commission/payroll/accounting-software scope and no online payment gateway is authorized.
@@ -166,13 +166,13 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 
 **F-02 distinction:** Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied. Such limited authorization **does not constitute formal M1/Wave 1 entry, milestone acceptance, or permission to bypass W0-3**. **Formal M1/Wave 1 entry and milestone acceptance remain blocked until W0-3 is evidenced complete or explicitly waived by the Product Owner.** No implementation authorization is implied by this summary or the approved decisions.
 
-**D-13/F-01:** W1-8 is mandatory **P0** (not P1, optional, capacity-dependent or deferrable) and covers all approved D-13 Option A capabilities: operational income/expense records, amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple accounting-review export, with no claim of legally compliant tax invoices/official fiscal documents. Customer-debt management is outside approved D-13/MVP scope.
+**D-13/F-01:** W1-8 is mandatory **P0** (not optional, capacity-dependent or deferrable) and covers all approved D-13 Option A capabilities: operational income/expense records, amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple accounting-review export, with no claim of legally compliant tax invoices/official fiscal documents. Customer-debt management is outside approved D-13/MVP scope.
 
 **Readiness:** decisions are approved, but W0-3 verification/CI gate (backup tests and M18 platform integration in CI) is not evidenced in current main CI; W1-2 final export policy/data classes and W1-5 final retirement require legal specification, and W2/W3 provider/hosting work depends on operational accounts and evidence. See `MVP-wave-0-final-readiness-report.md` for the Wave 1 backlog, dependencies, critical path and 20-criterion traceability.
 
 ## 5. Evidence and approval status
 
-- **Approved:** D-01–D-16 per Product Owner consolidation brief recorded on this revision; governing plan Revision 2 remains approved. Melipayamak provider selection was already final and remains final.
+- **Approved:** D-01–D-16 per Product Owner consolidation brief recorded on this revision; governing plan Revision 4 remains approved. Melipayamak provider selection was already final and remains final.
 - **Not approved by this summary:** implementation, pilot/public launch, live provider activation, vendor/hosting selection, production infrastructure, legal policies, destructive deletion, any unresolved parameter listed above.
 - **Evidence baseline:** `ehssanehs/beauty-platform` PR #74 merge commit `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5`; CI run `51948729140` conclusion SUCCESS; current main remains this SHA. Existing tests are implementation/integration evidence unless separately browser/production-verified.
 - **Historical record:** pre-decision options/recommendations and the earlier remediation report remain in Git history and in the packet's historical sections; this summary supersedes their recommendation status.

@@ -1,32 +1,29 @@
 manifest: docs/beauty-platform/MVP-wave-0-final.sha256
-scope: Wave 0 final readiness package — F-01/F-02 remediation
+scope: Wave 0 final readiness package — final consistency remediation
 note: manifest does not self-reference its own hash; publication bytes are checked after commit
 verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
 documents:
   - path: docs/beauty-platform/MVP-wave-0-product-owner-decision-packet.md
-    bytes: 155161
-    sha256: 89f1270274ae2544ea5f087ccf5b750f5b607b9a19aa3f6e008f92b6e8a1e6ec
-    github_blob_sha1: d74f4b0982d084b15edf881faca0c45a6ab63d31
+    bytes: 156453
+    sha256: 5cd2c5ce3f49a015a14b5ae1b21d620baf1c4fbb74ac367b2d17819638d59a2d
+    github_blob_sha1: c67632ea8a305675c9c7c2ab1c690abc99cb9cd6
   - path: docs/beauty-platform/MVP-wave-0-decision-summary.md
-    bytes: 30621
-    sha256: f659daa924779aed5247c60382be79f1468dec12a0b84aa6bbcffa8d993f3c6f
-    github_blob_sha1: 1aad27c74d213b25b5dd2429b3e5013d38261996
+    bytes: 30749
+    sha256: 10db490700b0b8ef210ccee6e111ad3d111dfb184b73413c512dd9bb5938dc41
+    github_blob_sha1: d322e1c4726606d2cf1912c865403d4b4b23be19
   - path: docs/beauty-platform/MVP-completion-execution-plan.md
-    bytes: 119953
-    sha256: b4a7134679719596a567b52a8c7c1bcc2fe045e9fdbb4080253d474f2799a0eb
-    github_blob_sha1: 476dc8c2014009fea4adf1455b5d348f96181e4b
+    bytes: 120352
+    sha256: 04865a1205e946832c70c6c3210d2273d5a75c24807a4f01f5a4f9aef8a62e92
+    github_blob_sha1: a0ad9033c06b2bf184b58690e3560dfcc34adc99
   - path: docs/beauty-platform/MVP-wave-0-final-readiness-report.md
-    bytes: 32365
-    sha256: edda7c34e2ca59e45bbff6f5a6677a751a7fa458bfe6f2a4c69273c3ce31686f
-    github_blob_sha1: 98350c25eaa514a8d88b261d94a4faf6033f1493
+    bytes: 32476
+    sha256: 486b07076abd1f7104ed0004f6e248c62ba1354b619965794a72785c01ffdc44
+    github_blob_sha1: 25cf59e4001fb64a94fcff3e6e773fdf4c059db0
   - path: docs/beauty-platform/MVP-wave-0-final-readiness-remediation-report.md
-    bytes: 7996
-    sha256: 513b756acf1b1b4edd6cdf1830341365b8bcd6a43bf2d5ebf26352e83eebcff2
-    github_blob_sha1: b43f525413983b2aa6bb9e7dc4907239cc58a5c3
-verification:
-  documents_publication_commit: 0d651dee12e1da2db9a0987e3afbb000d2f35786
-  verified_at_utc: 2026-12-26T20:23:00Z
-  local_equals_github_committed_content: true
-  local_equals_github_raw_at_documents_commit: true
-  github_blob_sha1_matches_manifest: true
-  manifest_self_hash: not embedded (self-reference); manifest bytes verified separately via commit-pinned raw content
+    bytes: 8386
+    sha256: 011cdf44ecb5f93fe1e77f630ec818fbca0e3b6db28514f286ee7990544737f0
+    github_blob_sha1: bc54d4c40eea950de91987709a4baca8db1a22ca
+  - path: docs/beauty-platform/MVP-wave-0-final-remediation-report.md
+    bytes: 9105
+    sha256: dcc7219467493ade070d6330c254b6768725952c454fba1e7184345eb19c52c3
+    github_blob_sha1: bd6922b98561ab8eaef56449d9582c6d83875462
