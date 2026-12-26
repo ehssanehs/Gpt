@@ -1,14 +1,13 @@
+manifest: docs/beauty-platform/MVP-wave-0-decision-packet.sha256
+revision: final-remediation
+verification_method: local_sha256_vs_github_blob_vs_github_raw_after_publication
+verification_evidence: docs/beauty-platform/MVP-wave-0-final-remediation-report.md
 documents:
   - path: docs/beauty-platform/MVP-wave-0-product-owner-decision-packet.md
-    bytes: 112844
-    sha256: 552fd9a5bbebb889068e208bba62173955836674d621aa4aec45079502fe6de9
-    sha1_github_blob: 15e9f356e4edc93136064a42dc81eb1338a51161
-    bytes: 13572
-    sha256: 3a26ae4368847112e0f437a340dff395aa65a496c241c539e5ccf4a703dd41d1
-    sha1_github_blob: 9db222dd2742f06f3cf74eaa44feb84c73fbc582
+    bytes: 126929
+    sha256: b60ab27af43c5725fa7a0af580d5ba7dad208ade58fcf07537431a2db852c56b
+    github_blob_sha1: 9fb2a5802e36b007c8cc0321bf81e960747039a7
   - path: docs/beauty-platform/MVP-wave-0-decision-summary.md
-    bytes: 13572
-    sha256: 3a26ae4368847112e0f437a340dff395aa65a496c241c539e5ccf4a703dd41d1
-    sha1_github_blob: 9db222dd2742f06f3cf74eaa44feb84c73fbc582
-local_equals_github_blob_content: verified_after_publication
-local_equals_raw_content: verified_after_publication
+    bytes: 15310
+    sha256: 6dab64a538d27d23e6c0911c2c4f452a9cc9a58f643ca2d5101914ccdd3c8a05
+    github_blob_sha1: 0a52daeae2b9ae3a509b1e53a11a4f49bf68ba13
