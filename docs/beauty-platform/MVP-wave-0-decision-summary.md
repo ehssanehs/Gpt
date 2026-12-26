@@ -1,7 +1,7 @@
 # MVP Wave 0 — Product Owner Decision Summary
 
-**Date (UTC):** `2026-12-26T20:07:48Z`  
-**Revision:** Wave 0 consolidation — all 16 Product Owner decisions recorded as APPROVED.  
+**Date (UTC):** `2026-12-26T20:21:05Z`  
+**Revision:** Wave 0 consolidation plus F-01/F-02 final-readiness remediation — all 16 decisions APPROVED; D-13/W1-8 mandatory P0; limited work ≠ formal M1 entry.  
 **Status:** decisions approved; **implementation is not authorized**. Operational, legal, vendor and technical details listed below remain unresolved where stated.  
 **Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md` (Revision 2 plus approved-decision consolidation).  
 **Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (tree `afdf07984a62bedfcdec813225a339479c3de454`), existing CI run `51948729140` success; PR #74 merged at this commit.  
@@ -64,7 +64,7 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 
 - **Product Owner-approved decision:** No online payment gateway in MVP. Salon staff record customer payments manually, including amount, payment method and settlement status. No customer funds are held or transferred by the platform. No subscription payment gateway.
 - **Implementation constraints:** Payment records are staff-entered operational data (amount/method/settlement status) with permissions/audit; no gateway, card data or fund custody; deposits remain recorded payments; receipts are operational, not tax invoices; no subscription gateway.
-- **Unresolved operational details:** Exact payment-method/settlement-status enumerations and UI; receipt/debt presentation; reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment.
+- **Unresolved operational details:** Exact payment-method/settlement-status enumerations and UI; payment receipt presentation (customer-debt management is not authorized by D-13 and is outside approved MVP scope); reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment.
 - **Legal/compliance dependencies:** Financial-record retention, receipt/tax rules and consumer-payment obligations; the product must not claim legally compliant official fiscal documents. Finance/legal review required.
 - **Explicitly unauthorized actions:** No online payment gateway, customer funds custody/transfer, card-data storage, subscription payment or official tax-invoice claim is authorized.
 
@@ -111,7 +111,7 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 ### D-13 — Financial records and receipts — **APPROVED (Option A)**
 
 - **Product Owner-approved decision:** MVP includes operational income and expense records, amount, date, category, description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple export for accounting review. The product must not claim to issue legally compliant tax invoices or official fiscal documents.
-- **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic reports and simple export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering.
+- **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic income/expense/operational-profit reports and simple accounting-review export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering. **W1-8 is mandatory P0 MVP scope (not P1/deferrable); customer-debt management views/features are not authorized by D-13 and are excluded.**
 - **Unresolved operational details:** Expense categories/field enumerations and report/export format; attachment storage/retention; receipt layout and numbering; accounting-review requirements; tax/legal receipt treatment.
 - **Legal/compliance dependencies:** Financial-record retention, receipt/invoice/tax and privacy obligations; legal/finance review required before any tax or official-document claim.
 - **Explicitly unauthorized actions:** No claim of legally compliant tax invoices/official fiscal documents, no tax/fiscal engine, no commission/payroll/accounting-software scope and no online payment gateway is authorized.
@@ -143,7 +143,7 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 ## 2. Approved scope boundaries and non-authorizations
 
 - All D-01–D-16 decisions are approved; no decision remains pending as a selection question. Unresolved operational/legal parameters are not approvals and must not be invented.
-- **Approved scope additions/changes:** D-12 adds waiting list to MVP appointment scope; D-08 adds basic installable PWA with static read-only offline shell; D-11 approves the seven-item MVP dashboard set and separates returning-customer rate from cohort retention; D-13 approves operational financial records/receipts without tax-invoice claims.
+- **Approved scope additions/changes:** D-12 adds waiting list to MVP appointment scope; D-08 adds basic installable PWA with static read-only offline shell; D-11 approves the seven-item MVP dashboard set and separates returning-customer rate from cohort retention; **D-13 makes W1-8 mandatory P0 MVP scope**: operational income/expense records, amount/date/category/description, optional receipt/invoice image, basic income/expense/operational-profit reports, simple accounting-review export; no tax-invoice claims; customer-debt management is not authorized and is excluded.
 - **MVP acceptance gate preserved:** all 20 PRD §26 criteria remain required; current implementation status is unchanged by these decisions. A criterion is not complete because its decision is approved or because a module/endpoint exists.
 - **No product implementation is authorized.** No Wave 1 task may start until separate explicit implementation authorization; no live email/SMS/provider activation, no production deployment, no payment gateway, no marketing SMS, no phone OTP, no destructive tenant purge and no domain/DNS action is authorized.
 - **No verification-channel changes beyond approvals:** email-only registration/recovery preserves existing email auth contracts/tests; phone remains optional contact data.
@@ -164,7 +164,11 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 
 ## 4. Wave 1 readiness summary
 
-**Recommendation:** **GO for Wave 1 independent work only after separate implementation authorization; NO-GO for full Wave 0 exit or any production/provider/destructive work until the open gates are closed.** Decisions are approved, but W0-3 verification/CI gate (backup tests and M18 platform integration in CI) is not evidenced in current main CI; W1-2 final export policy/data classes and W1-5 final retirement require legal specification, and W2/W3 provider/hosting work depends on operational accounts and evidence. See `MVP-wave-0-final-readiness-report.md` for the Wave 1 backlog, dependencies, critical path and 20-criterion traceability.
+**F-02 distinction:** Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied. Such limited authorization **does not constitute formal M1/Wave 1 entry, milestone acceptance, or permission to bypass W0-3**. **Formal M1/Wave 1 entry and milestone acceptance remain blocked until W0-3 is evidenced complete or explicitly waived by the Product Owner.** No implementation authorization is implied by this summary or the approved decisions.
+
+**D-13/F-01:** W1-8 is mandatory **P0** (not P1, optional, capacity-dependent or deferrable) and covers all approved D-13 Option A capabilities: operational income/expense records, amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple accounting-review export, with no claim of legally compliant tax invoices/official fiscal documents. Customer-debt management is outside approved D-13/MVP scope.
+
+**Readiness:** decisions are approved, but W0-3 verification/CI gate (backup tests and M18 platform integration in CI) is not evidenced in current main CI; W1-2 final export policy/data classes and W1-5 final retirement require legal specification, and W2/W3 provider/hosting work depends on operational accounts and evidence. See `MVP-wave-0-final-readiness-report.md` for the Wave 1 backlog, dependencies, critical path and 20-criterion traceability.
 
 ## 5. Evidence and approval status
 

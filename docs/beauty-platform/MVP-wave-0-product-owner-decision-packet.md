@@ -341,7 +341,7 @@ All sixteen Wave 0 decisions are **APPROVED** by the Product Owner. The approved
 
 - **Product Owner-approved decision:** No online payment gateway in MVP. Salon staff record customer payments manually, including amount, payment method and settlement status. No customer funds are held or transferred by the platform. No subscription payment gateway.
 - **Implementation constraints:** Payment records are staff-entered operational data (amount/method/settlement status) with permissions/audit; no gateway, card data or fund custody; deposits remain recorded payments; receipts are operational, not tax invoices; no subscription gateway.
-- **Unresolved operational details:** Exact payment-method/settlement-status enumerations and UI; receipt/debt presentation; reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment.
+- **Unresolved operational details:** Exact payment-method/settlement-status enumerations and UI; payment receipt presentation (customer-debt management is not authorized by D-13 and is outside approved MVP scope); reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment.
 - **Legal/compliance dependencies:** Financial-record retention, receipt/tax rules and consumer-payment obligations; the product must not claim legally compliant official fiscal documents. Finance/legal review required.
 - **Explicitly unauthorized actions:** No online payment gateway, customer funds custody/transfer, card-data storage, subscription payment or official tax-invoice claim is authorized.
 - **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
@@ -598,6 +598,8 @@ All sixteen Wave 0 decisions are **APPROVED** by the Product Owner. The approved
 
 **Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
 
+**Implementation classification (F-01):** W1-8 is **mandatory P0 MVP scope**; customer-debt management views/features are not authorized by D-13 and are outside approved MVP scope.
+
 - **Product Owner-approved decision:** MVP includes operational income and expense records, amount, date, category, description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple export for accounting review. The product must not claim to issue legally compliant tax invoices or official fiscal documents.
 - **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic reports and simple export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering.
 - **Unresolved operational details:** Expense categories/field enumerations and report/export format; attachment storage/retention; receipt layout and numbering; accounting-review requirements; tax/legal receipt treatment.
@@ -606,7 +608,7 @@ All sixteen Wave 0 decisions are **APPROVED** by the Product Owner. The approved
 - **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
 
 
-**Priority:** P1  
+**Historical pre-decision priority:** P1 (superseded by approved mandatory P0 W1-8 scope).  
 **Decision statement:** Approve the minimum receipt, expense and debt presentation fields for MVP, including whether formal tax/invoice numbering is required at launch.
 
 **Why necessary:** [Fact] PRD §14 requires income/expense records, payments, deposits, customer debts, discounts, payment methods, receipts, daily/monthly/annual reports; it says the MVP is basic financial tracking, not full accounting. [Implementation evidence] `apps/api/src/tenant/business/expenses.service.ts` and `expenses.controller.ts` implement `category`, `amount`, `description`, `spentAt`, `receiptKey` (tenant-scoped object key), with `expense:manage` writes; `apps/web/app/(app)/expenses/page.tsx` is a `ComingSoon` placeholder. `packages/db-tenant/prisma/schema.prisma` `Payment` records amount/method/status/reference/paidAt/refund fields; no dedicated receipt-number/tax-invoice model was found. [Fact] `docs/architecture/api-design.md` §21 defines expense API and permissions.

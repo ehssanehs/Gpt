@@ -1,7 +1,7 @@
 # Beauty Platform — MVP Completion Execution Plan
 
-**Plan date (UTC):** `2026-12-26T20:08:02Z`  
-**Revision:** 3 — Wave 0 Product Owner decisions D-01–D-16 incorporated; documentation-only update; revisions 1–2 remain in history.  
+**Plan date (UTC):** `2026-12-26T20:20:35Z`  
+**Revision:** 4 — F-01/F-02 final-readiness remediation (D-13 mandatory P0; limited independent work vs formal M1 entry); documentation-only; revisions 1–3 remain in history.  
 **Planning status:** planning-only; all 16 decisions are approved, but **no implementation is authorized by this document**.  
 **Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (PR #74 merge; tree `afdf07984a62bedfcdec813225a339479c3de454`)  
 **Baseline verification:** GitHub API read-only check; local analytical tree `/root/beauty-platform-m1.14.2-integration` at `d7b5ef69dff916f55735ac488cebbe12c307d1c5` has the same tree; worktree state remains `2 M` plus `?? apps/api/src/auth/fixture-recovery/` (the five Group 4 protected paths), with **no product edits made by this plan**.  
@@ -29,7 +29,7 @@ The plan uses five waves. **[Baseline estimate] 131.5 engineering-days** (range 
 | Approved D-12 + D-08 scope impact | Waiting list + basic-PWA increment | already in W1 | **+4–6** (assumption) |
 | **Post-decision planning total** | | | **135.5–137.5** (assumption pending re-estimate) |
 
-Baseline priority split: **P0 117.5 days; P1 14.0 days**; approved D-12/D-08 increments are P0-scope and are reflected in the post-decision planning range. P1 items are completeness/privacy-adjacent work that should be completed before public launch unless the product owner records an explicit accepted deferral; they do not silently replace any §26 criterion.
+Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial records/receipts/reports/export) is mandatory **P0** under F-01; W1-2 and W1-9 remain P1. Approved D-12/D-08 increments are P0-scope and are reflected in the post-decision planning range. P1 items are completeness/privacy-adjacent work that should be completed before public launch unless the product owner records an explicit accepted deferral; they do not silently replace any §26 criterion.
 
 ## 1. Verified baseline and scope rules
 
@@ -120,10 +120,10 @@ Baseline priority split: **P0 117.5 days; P1 14.0 days**; approved D-12/D-08 inc
 - **Surface:** BE yes; FE partial; INT yes; E2E no; OPS no.
 - **Actually missing:** service image upload/display, employee assignment management UI, category CRUD management UI; maybe storage dependency for image. **Required work:** W1-3. **Verification:** browser configure image/employees/category; permission/isolation tests. **Deps:** W3-2 for image storage, W1-7 mobile.
 
-### 13. Basic payments can be recorded — VERIFIED — P1
+### 13. Basic payments can be recorded — VERIFIED — P0 (D-13 mandatory MVP scope)
 - **Source/tests:** `apps/api/src/tenant/business/payments.controller.ts`, `payments.service.ts`; `payments.integration.spec.ts`/`m16-refunds.integration.spec.ts`; web payments page/components; CI M1.4.
 - **Surface:** BE yes; FE yes; INT yes; E2E no dedicated payment browser flow; OPS no.
-- **Actually missing:** receipts, customer-debt reporting, richer financial reports (PRD §14 completeness); no browser payment flow. **Required work:** W1-8 (P1), W4-2. **Verification:** payment/refund/receipt/debt browser + existing integration. **Deps:** product receipt fields.
+- **Actually missing:** approved **D-13 Option A** operational financial surface is not complete: income/expense records with amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple accounting-review export; no browser payment/receipt/report flow. Customer-debt management views are **not authorized by D-13** and are outside approved MVP scope. **Required work:** W1-8 (**mandatory P0**, 5 days), W4-2. **Verification:** payment/refund/manual-record, operational expense/receipt-image, income/expense/profit report and accounting-export browser/API + existing integration; no tax-invoice claim. **Deps:** approved D-13; D-07 manual payments; D-11 report definitions.
 
 ### 14. SMS can be sent through a configured provider — PARTIALLY VERIFIED — P0
 - **Source/tests:** `apps/api/src/tenant/sms/sms.controller.ts`/`sms.service.ts`; `apps/api/src/worker/*`; `m16-sms.integration.spec.ts`, `apps/api/src/worker` tests; mock provider; `melipayamak-sms.provider.ts`; `apps/api/src/worker/sms-provider.ts` deliberately returns `REAL_DISPATCH_DISABLED`.
@@ -168,17 +168,17 @@ Baseline priority split: **P0 117.5 days; P1 14.0 days**; approved D-12/D-08 inc
 | Wave | Goal | Exit condition |
 |---|---|---|
 | **Wave 0 — Decisions, baseline, gates** | Protect the baseline, close owner decisions, make verification gates real | All D-01–D-16 decisions **approved**; W0-1/W0-2 accepted; W0-3 backup/M18 CI gate evidenced or explicitly waived; remaining operational/legal details do not block the next wave’s approved P0 path |
-| **Wave 1 — Core product UI** | Finish the owner-facing product and critical customer/session/appointment workflows under approved decisions | Custom fields, services, dashboard metrics, Super Admin, appointment scope including waiting list, responsive/basic PWA, and agreed P1 CRM/financial surfaces accepted with evidence |
+| **Wave 1 — Core product UI** | Finish the owner-facing product and critical customer/session/appointment workflows under approved decisions | Custom fields, services, dashboard metrics, Super Admin, appointment scope including waiting list, responsive/basic PWA, **mandatory D-13 financial records/receipts/reports/export (W1-8 P0)**, and agreed P1 CRM/customer-category surfaces accepted with evidence |
 | **Wave 2 — Identity, communication, privacy, security** | Make real onboarding, recovery, SMS and data lifecycle safe | Approved email-only D-14 verification/recovery and Melipayamak transactional SMS verified, consent/dual-export/deletion/retention procedures accepted, minimum support gateway/security controls accepted |
 | **Wave 3 — Production infrastructure** | Make the service deployable and operable with real data | Staging/production environments, TLS/domain/secrets/DB/S3, qualified hosting, measured backup restore drill, monitoring and rollback accepted |
 | **Wave 4 — Final acceptance and release** | Prove all 20 criteria and obtain independent release approval | 20/20 evidence matrix including waiting list/basic PWA scope, mobile/Lighthouse, security/isolation/performance, production smoke, ChatGPT approval |
 
 ### 3.1 Sequence rules after decision approval
 
-1. **All 16 decisions are approved, but implementation is separately authorized.** Decision closure removes decision-selection blockers; it does not remove W0-3, legal/operational details, vendor readiness or evidence gates.
+1. **All 16 decisions are approved, but implementation is separately authorized.** Decision closure removes decision-selection blockers; it does not remove W0-3, legal/operational details, vendor readiness or evidence gates. Limited independent work requires separate explicit Product Owner authorization and is **not formal M1/Wave 1 entry**; formal M1 entry/acceptance remains blocked until W0-3 is evidenced complete or explicitly waived.
 2. **Start independent Wave 1 UI work after authorization while legal/provider/hosting details mature:** W1-1, W1-3, W1-4, W1-6, W1-7 and W1-8 can proceed on approved decisions; W1-2/W1-5 must keep final export/retirement behavior behind approved policy/specification boundaries.
 3. **Move mobile/PWA implementation into Wave 1 and final Lighthouse acceptance in Wave 4:** approved D-08 is responsive + basic installable PWA/static read-only offline shell; advanced PWA remains Phase 3.
-4. **Treat expenses/receipts and customer categories/tags as P1 Wave 1 completeness, not new §26 blockers:** approved D-13 confirms operational records/receipt attachments and no claim of legal tax invoices; no §26 criterion is weakened.
+4. **Treat D-13 financial records/receipts/reports/export as mandatory P0 Wave 1 scope (W1-8), while customer categories/tags remain P1 (W1-9):** approved D-13 requires operational income/expense records, amount/date/category/description, optional receipt/invoice image, basic income/expense/operational-profit reports and simple accounting-review export; no claim of legal tax invoices; customer-debt management is not authorized by D-13 and is outside approved MVP scope.
 5. **Run W2-5 security/support-access in parallel with Wave 1 where possible:** approved D-09 minimum gateway and D-10 objectives still require staging/deployment evidence in Wave 3.
 6. **Wave 3 can start after W0-3 and approved D-01/D-02/D-10 qualification/operational evidence:** operational hosting, domain/DNS/TLS, provider accounts and legals are still unresolved implementation prerequisites.
 7. **Wave 4 is a gate, not a repair wave:** 20/20 acceptance with criterion 10 including waiting list and criterion 19 including basic PWA; only release-blocking fixes found by final acceptance are allowed, with targeted tests and independent review.
@@ -299,16 +299,17 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Acceptance criteria:** No horizontal overflow at 360px on named flows; Lighthouse mobile ≥90 or approved documented exception; approved basic PWA install/offline-shell/no-auth-cache tests pass; advanced PWA explicitly excluded.
 - **Evidence required:** Mobile test/Lighthouse results, screenshots, D-08 decision record, PWA test results if applicable.
 - **Risk/rollback:** PWA caching stale auth/data; static-only offline shell and logout/reload test; if basic PWA unapproved ship responsive-only; advanced PWA is out of scope.
-#### W1-8 — Expenses, payment receipts and customer debt views (P1, 5 days)
-- **Objective:** Complete basic financial-record UI beyond payment capture, incl. currently placeholder expenses and receipt/debt views.
-- **Scope:** Expenses page/API wiring, operational receipt/print/download view, customer outstanding/debt view per D-13 Option A; no double-entry accounting/commissions/tax engine/legal tax-invoice claim/Phase-2 reports; no online gateway (D-07).
-- **Files/modules:** `apps/api/src/tenant/business/expenses.controller.ts`/service, `payments.controller.ts`/service, new receipt endpoint/component if absent; `apps/web/app/(app)/expenses/page.tsx`, `components/payments/*`, customer payment history; tests.
-- **Prerequisites:** Existing expenses/payments API; **D-13 approved Option A** operational fields/receipts (amount/date/category/description, optional image, basic reports/simple export; no claim of legal tax invoices); W1-4 report definitions; D-07 manual payments.
-- **Approach:** Existing records/permission matrix; pagination/filter/date range/audit; print-safe receipt with no other customer data; debt derived from authoritative totals.
-- **Tests required:** API expense CRUD/permissions/isolation, receipt fields/debt totals; component/browser payment→receipt/debt flows; no internal IDs in print view.
-- **Acceptance criteria:** Expenses no longer ComingSoon; receipts/debts accurate for seeded data; permissions enforced.
-- **Evidence required:** Browser/API tests, receipt sample (synthetic), debt calculation evidence.
-- **Risk/rollback:** Incorrect financial totals; reuse accounting tests, feature flag new views; schema change only with migration review.
+#### W1-8 — Mandatory D-13 operational financial records, receipts, reports and accounting-review export (P0, 5 days)
+
+- **Objective:** Deliver all approved D-13 Option A financial capabilities as mandatory MVP scope; operational records only, not legally compliant tax/fiscal invoicing and not customer-debt management.
+- **Scope:** Operational **income and expense records**; fields **amount, date, category, description**; **optional receipt/invoice image attachment**; **basic income, expense and operational-profit reports**; **simple accounting-review export**; expense page/API wiring and receipt attachment view; receipt/print/download operational view; permissions/audit. **Explicitly excluded:** customer-debt management views/features (not authorized by D-13), formal tax invoice/fiscal numbering, tax engine, double-entry accounting, commissions, online gateway (D-07), and Phase-2 reports.
+- **Files/modules:** `apps/api/src/tenant/business/expenses.controller.ts`/`expenses.service.ts`, `payments.controller.ts`/`payments.service.ts`, new/updated operational report and simple export endpoints; `apps/web/app/(app)/expenses/page.tsx`, `components/payments/*`, report/export components; tests.
+- **Prerequisites:** Existing expenses/payments APIs; **D-13 approved Option A**; D-07 approved manual payments; W1-4 report definitions; D-06 attachment/retention policy; existing permission matrix.
+- **Approach:** Expose/wire existing expense fields and receiptKey with private attachment access; implement operational income/expense capture, basic income/expense/operational-profit reports and bounded simple export for accounting review; label receipts/exports operational; preserve permissions/tenant isolation/audit; no debt views and no tax/fiscal claims.
+- **Tests required:** API expense/income CRUD, amount/date/category/description validation, optional image upload/access, basic report totals, simple export content/permissions/isolation, permissions/audit; component/browser expense→receipt attachment→income/expense/profit report→accounting export; no tax-invoice claim; explicitly prove no debt-management surface is required or added.
+- **Acceptance criteria:** W1-8 is accepted as **mandatory P0 MVP scope**; every D-13 Option A capability is present and browser/API verified; operational-only labeling is explicit; no legally compliant tax invoice/official fiscal claim; no customer-debt-management views/features; permissions and tenant isolation pass.
+- **Evidence required:** Browser/API test logs, synthetic receipt/attachment sample, report totals/export sample, permission/isolation evidence; no real customer financial data.
+- **Risk/rollback:** Incorrect financial totals/attachment exposure/accounting false claims; reuse accounting tests, private attachment access, feature flags for new views, no destructive schema change; keep operational distinction visible.
 
 #### W1-9 — Customer categories and tags (P1, 3 days)
 - **Objective:** Close PRD §6 customer categorization foundation existing in schema but not management surface.
@@ -504,7 +505,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 | D-04 SMS | **Option A — APPROVED** | Account/contract readiness; sender line(s); credit/pricing; dispatch/cost caps; delivery-status callbacks or polling support; retry and unknown-state reconciliation details; test-number/allowed-recipient process; operational owner; credential provisioning (not performed). |
 | D-05 Commercial model | **Option A — APPROVED** | Pilot tenant limit and resource quotas; invitation/administrator-approval workflow and approver; pilot duration/terms/support; exit/graduation criteria; how pilot limits are measured and enforced; legal terms for pilot participants. |
 | D-06 Privacy, consent and retention | **Option B — APPROVED** | Exact retention period per data class; consent wording and opt-out UX; legal-hold rules; deletion/anonymization schedule; backup-copy handling; privacy policy/terms; dry-run review and validation; owner/DPO approval. |
-| D-07 Payment gateway | **Option A — APPROVED** | Exact payment-method/settlement-status enumerations and UI; receipt/debt presentation; reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment. |
+| D-07 Payment gateway | **Option A — APPROVED** | Exact payment-method/settlement-status enumerations and UI; payment receipt presentation (customer-debt management is not authorized by D-13 and is outside approved MVP scope); reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment. |
 | D-08 PWA | **Option B — APPROVED** | Exact offline shell page/content and UX; brand assets/icons (dependent on D-02); supported install browsers; service-worker update/cache-version policy; Lighthouse/mobile measurement environment; security review of static shell. |
 | D-09 Support access | **Option B — APPROVED** | Grant requester/approver roles and workflow; exact masked fields/view bounds; maximum session duration; network/access path; ticket/reason requirements; audit retention; rollout scope and support training. |
 | D-10 Backup and disaster recovery | **Option A — APPROVED** | Backup cadence/retention/offsite; PITR/restore tooling; monitoring stack and alert thresholds; named incident owner/on-call; measurement method; drill environment/date; hosting capability evidence; target revision if required; budget. |
@@ -533,6 +534,7 @@ No implementation; no pilot/public launch; no public registration; no provider/a
 - **W1-6** now includes waiting list (D-12 Option A) in addition to day/week/month, breaks/holidays, recurrence and conflict protection; **criterion 10 cannot be marked complete without waitlist evidence**.
 - **W1-7** now includes basic PWA installability/static offline shell (D-08 Option B), with no authenticated tenant cache/offline writes; **criterion 19 evidence includes these tests**.
 - **W1-5** can implement audited create/suspend/reactivate and retirement-stage UI/API after authorization, but final destructive purge/grace/retention depends on D-15 legal policy and is not authorized.
+- **W1-8** is **mandatory P0** under approved D-13 Option A: operational income/expense records, amount/date/category/description, optional receipt/invoice image, basic income/expense/operational-profit reports and simple accounting-review export; customer-debt management is outside D-13/MVP and is not authorized; no legal tax-invoice claim.
 - **W1-2/W2-3** use the shared export engine, but final CRM columns and privacy data classes/identity/legal basis depend on D-16 detailed specification and legal review.
 - No approved decision removes or weakens any PRD §26 criterion; D-12/D-08 add scope and the estimate impact is recorded in sections 0 and 8.
 
@@ -544,7 +546,7 @@ A release candidate is **GO** only when all of the following are true on one fro
 
 1. **All 20 PRD §26 criteria** have a fresh evidence row with a status of **VERIFIED**, exact source/test references, verification mode, and no unresolved PARTIAL/NOT VERIFIED/NOT IMPLEMENTED/BLOCKED item. A backend module, endpoint, schema, or test filename alone never satisfies a criterion. **Criterion 10 must include the approved D-12 waiting-list scope; criterion 19 must include the approved D-08 basic-PWA scope.**
 2. Every user-facing criterion has browser/E2E evidence where the workflow is critical, plus API/integration evidence where applicable. Operational criteria 18/19/20 have current artifacts dated within the release window (backup drill max 90 days old; mobile/Lighthouse and security results from the release candidate/staging).
-3. All P0 tasks are accepted and all P1 tasks are either accepted or explicitly deferred by the product owner with a recorded launch-impact decision; no P0 defect is open.
+3. All P0 tasks are accepted and all P1 tasks are either accepted or explicitly deferred by the product owner with a recorded launch-impact decision; no P0 defect is open. **W1-8 is mandatory P0 under D-13 and may not be deferred as a P1/capacity-dependent item.**
 4. The final CI run at the release SHA passes all required jobs: existing Build/Lint/Unit, M1.2, M1.3, M1.4/tenant integration, 289-assertion harness, browser auth E2E, plus the approved backup/M18/security gates. No open critical/high security finding; DAST/penetration findings triaged.
 5. Production operational evidence exists: staging/production deployment with TLS/domain, secrets manager, DB/PgBouncer/Redis/private object storage, worker and migrations; current backup/restore drill; monitoring/alerts/on-call; deployment/rollback runbook actually exercised.
 6. Privacy/legal decisions and workflows are approved: **D-06/D-15/D-16 approved at policy level, but exact consent/retention/deletion/export data classes and legal terms must be resolved and legally approved**; consent/opt-out, export/deletion/retention, privacy/terms, retention durations and backup-copy policy; real customer data is not admitted before this gate.
@@ -573,6 +575,9 @@ A release candidate is **GO** only when all of the following are true on one fro
 | **M2 / Wave 2** | W1 P0 complete (or approved parallel interfaces) | Approved D-14 email-only verification/recovery and Melipayamak transactional SMS staging proof, privacy workflows under D-06/D-15/D-16, minimum D-09 support/security gate; independent security/quality review |
 | **M3 / Wave 3** | Approved D-01/D-02/D-10 plus qualified vendor/domain/operational evidence; W2 interfaces | Staging/production readiness report incl. measured backup drill against D-10 objectives, monitoring, rollback; ops/security review |
 | **M4 / Wave 4** | W1–W3 P0 accepted | 20/20 acceptance matrix (criterion 10 waitlist; criterion 19 basic PWA), production smoke, signed GO/NO-GO and independent release approval |
+
+**Entry-gate clarification (F-02):** Formal **M1/Wave 1 entry and milestone acceptance remain blocked** until W0-3 is evidenced complete or explicitly waived by the Product Owner (in addition to separate implementation authorization and a clean baseline). Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied; such limited authorization **does not constitute formal M1/Wave 1 entry, milestone acceptance, or permission to bypass W0-3**, and implies no implementation authorization by this plan. This distinction is repeated in the readiness report and decision summary.
+
 
 ### 7.2 Required Hermes reports
 
@@ -620,13 +625,13 @@ Proceed to the next wave only when: (a) previous wave’s P0 exit gate is accept
 | Wave | P0 tasks / days | P1 tasks / days | Total days |
 |---|---:|---:|---:|
 | Wave 0 | W0-1 0.5 + W0-2 2 + W0-3 3 = 5.5 | 0 | 5.5 |
-| Wave 1 | W1-1 4 + W1-3 4 + W1-4 5 + W1-5 8 + W1-6 11–12 + W1-7 5–6 = 37–39 | W1-2 6 + W1-8 5 + W1-9 3 = 14 | 51–53 |
+| Wave 1 | W1-1 4 + W1-3 4 + W1-4 5 + W1-5 8 + W1-6 11–12 + W1-7 5–6 + W1-8 5 = 42–44 | W1-2 6 + W1-9 3 = 9 | 51–53 |
 | Wave 2 | 5 + 9 + 10 + 3 + 8 = 35 | 0 | 35.0 |
 | Wave 3 | 6 + 9 + 4 + 5 + 3 = 27 | 0 | 27.0 |
 | Wave 4 | 5 + 4 + 5 + 2 + 1 = 17 | 0 | 17.0 |
-| **Total (post-decision range; baseline 131.5)** | **121.5–123.5** | **14.0** | **135.5–137.5** |
+| **Total (post-decision range; baseline 131.5)** | **126.5–128.5** | **9.0** | **135.5–137.5** |
 
-**Total remaining engineering effort:** baseline **131.5 nominal engineering-days** (range 115–147; P0 117.5; P1 14.0). **Approved D-12 waiting-list scope (estimated +3–4 days) and D-08 basic-PWA increment (estimated +1–2 days) produce a post-decision planning range of 135.5–137.5 engineering-days (P0 121.5–123.5; P1 14.0), pending re-estimation [Assumption].** W1-5 includes create/suspend/reactivate/lifecycle retirement safeguards; final legal purge remains out of scope. **D-14 is approved email-only (no phone/OTP +4–6 contingent).** This excludes external vendor lead time, domain/DNS propagation, pentest scheduling, ChatGPT review turnaround and calendar time; no dates are claimed.
+**Total remaining engineering effort:** baseline **131.5 nominal engineering-days** (range 115–147; P0 122.5; P1 9.0). W1-8 (5 days) is reclassified P1→P0 under F-01; total effort is unchanged because it remains in Wave 1. **Approved D-12 waiting-list scope (estimated +3–4 days) and D-08 basic-PWA increment (estimated +1–2 days) produce a post-decision planning range of 135.5–137.5 engineering-days (P0 126.5–128.5; P1 9.0), pending re-estimation [Assumption].** W1-5 includes create/suspend/reactivate/lifecycle retirement safeguards; final legal purge remains out of scope. **D-14 is approved email-only (no phone/OTP +4–6 contingent).** This excludes external vendor lead time, domain/DNS propagation, pentest scheduling, ChatGPT review turnaround and calendar time; no dates are claimed.
 
 ### 8.2 Critical path
 
@@ -655,7 +660,7 @@ Real-provider paths (**W2-1 approved D-14 email-only → W2-4 recovery security*
 
 ### 8.5 Minimum viable public launch scope
 
-**In scope:** approved D-01–D-16 decisions; Wave 0 baseline/CI gate evidence (W0-3 currently open); all Wave 1 P0 tasks, **including D-12 waitlist and D-08 basic PWA**; all Wave 2 P0 tasks under **D-14 email-only** and **D-04 Melipayamak transactional-only**; all Wave 3 P0 tasks; all Wave 4 P0 gates. P1 items (W1-2 CRM import/export, W1-8 expenses/receipts/debt, W1-9 categories/tags) should be completed before launch if capacity permits; if deferred, the product owner must record an explicit accepted deferral and confirm it does not leave a §26 criterion or legal obligation unmet. Basic PWA is **in scope** (approved D-08 Option B); advanced PWA is Phase 3 and excluded. No Phase 2/3 feature is required for initial public launch.
+**In scope:** approved D-01–D-16 decisions; Wave 0 baseline/CI gate evidence (W0-3 currently open); all Wave 1 P0 tasks, **including D-12 waitlist and D-08 basic PWA**; all Wave 2 P0 tasks under **D-14 email-only** and **D-04 Melipayamak transactional-only**; all Wave 3 P0 tasks; all Wave 4 P0 gates. W1-8 (D-13 operational financial records/receipts/reports/export) is mandatory **P0** and not deferrable. P1 items (W1-2 CRM import/export, W1-9 categories/tags) should be completed before launch if capacity permits; if deferred, the product owner must record an explicit accepted deferral and confirm it does not leave a §26 criterion or legal obligation unmet. Basic PWA is **in scope** (approved D-08 Option B); advanced PWA is Phase 3 and excluded. No Phase 2/3 feature is required for initial public launch.
 
 **Minimum launch evidence:** 20/20 VERIFIED criteria including D-12 waiting list and D-08 basic-PWA evidence; real email-only D-14 verification/recovery and Melipayamak transactional SMS staging evidence (real delivery, fail-closed config, no phone OTP); current measured backup/restore drill against D-10 target objectives plus monitoring/alerts/named incident owner; staging/production smoke; mobile Lighthouse ≥90/360px; security/DAST/isolation gates; D-06/D-15/D-16 privacy/consent/deletion/retention/export approved data classes/legal terms; minimum D-09 support-access default-deny/no-export; staging/production rollback exercise; ChatGPT release approval. **Do not launch with any criterion unaccounted or any P0 blocker open.**
 
@@ -700,3 +705,11 @@ This revision is documentation-only and preserves the Revision 2 historical sect
 - **Current status unchanged:** approved decisions do not implement features or change the verified product baseline/current criterion statuses (10 VERIFIED / 9 PARTIAL / 1 NOT VERIFIED). W0-3 backup/M18 CI gate remains open. No implementation, provider activation, deployment or launch is authorized.
 - **Estimate effect:** approved D-12 waiting list (+3–4 estimated days) and D-08 basic-PWA increment (+1–2 estimated days) raise the baseline 131.5-day plan to an [Assumption] post-decision range of 135.5–137.5 days pending re-estimation; D-14 email-only removes the contingent phone/dual-channel +4–6 days.
 - **Boundaries preserved:** no product source/test/schema/infrastructure/CI/branch/commit/PR/tag changes; no CI execution; no Group 4 or protected fixture access; 20/20 acceptance gate and Phase 2/3 exclusion preserved.
+
+## 11. Revision 4 — F-01/F-02 final-readiness remediation
+
+This documentation-only revision resolves only the two approved independent-review findings; no product implementation is authorized and no additional product-owner decision is introduced.
+
+- **F-01 — D-13 mandatory scope:** W1-8 is reclassified **P1 → mandatory P0/MVP scope** (5 days retained; Wave 1 P0 37–39 → 42–44 days; total 131.5/135.5–137.5 unchanged). W1-8 explicitly covers operational income and expense records, amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports, simple accounting-review export, permissions/audit and operational-only labeling; no tax/fiscal claim. **Customer-debt management views/features are removed from W1-8 and are outside approved D-13/MVP scope.** P0 baseline/post-decision range becomes 122.5/126.5–128.5; P1 becomes 9.0.
+- **F-02 — limited independent work vs formal M1 entry:** independently scoped work may begin only after separate, explicit Product Owner authorization where prerequisites/safety constraints are satisfied; this is **not** formal M1/Wave 1 entry or milestone acceptance and does not bypass W0-3. Formal M1/Wave 1 entry and milestone acceptance remain blocked until W0-3 is evidenced complete or explicitly waived by the Product Owner. This plan implies no implementation authorization.
+- **Consistency:** decision summary, readiness report and manifest were updated with the same F-01/F-02 language; D-13 operational vs fiscal distinction preserved; 20/20 gate unchanged.
