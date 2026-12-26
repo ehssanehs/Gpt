@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g8-ci-environment-root-cause-and-remediation-design.md
+bytes: 28008
+sha256_local_report: 78ebbcd52ea645ce05fdc21c33a177a067b6ba59377210db26e5a46f3ccb2c07
+sha1_github_blob: c2cb961c1344f14bbf1b302c0d3e0fe1c7fc3d95
+sha256_raw_report: 78ebbcd52ea645ce05fdc21c33a177a067b6ba59377210db26e5a46f3ccb2c07
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
