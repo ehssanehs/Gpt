@@ -1,21 +1,22 @@
 # MVP Wave 0 — Product Owner Decision Packet
 
-**Date (UTC):** `2026-12-26T19:37:23Z`  
-**Revision:** Final remediation after independent review (documentation-only); supersedes the prior published revision.  
-**Status:** decision preparation only; no Product Owner decision is made or implied by this document.  
-**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md`, Revision 2 (approved plan; D-01–D-16).  
+**Date (UTC):** `2026-12-26T20:07:13Z`  
+**Revision:** Wave 0 consolidation — Product Owner decisions APPROVED (documentation-only); supersedes the prior remediation revision.  
+**Decision status:** **D-01–D-16 are APPROVED Product Owner decisions.** Exact operational, legal and vendor details listed under each decision remain unresolved. Product implementation is not authorized by this packet.  
+**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md`, Revision 2 (approved plan; updated for the approved decisions in the consolidation revision).  
 **Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (tree `afdf07984a62bedfcdec813225a339479c3de454`); existing CI run `51948729140` is success.  
-**Boundary:** this packet changes no product source, tests, schema, migrations, infrastructure, CI, branches, commits, PRs, tags or credentials. No Group 4 or protected fixture operation is performed. All recommendations below are **proposals for Product Owner approval**, not decisions.
+**Boundary:** this packet changes no product source, tests, schema, migrations, infrastructure, CI, branches, commits, PRs, tags or credentials. No Group 4 or protected fixture operation is performed.
 
 ## 0. How to read this packet
 
 - **[Fact]:** stated in an authoritative repository document or observed in current source; path/section cited.
 - **[Implementation evidence]:** current code/schema/test inspected; this does not by itself prove browser or production readiness.
 - **[Assumption]:** planning assumption explicitly not verified; must be validated before reliance.
-- **[Recommendation]:** proposed choice with rationale; requires Product Owner approval and independent review.
-- **Priority:** **P0** = decide before affected implementation or production release; **P1** = before MVP acceptance/launch completeness; **P2** = safely deferrable without compromising MVP correctness or safety.
-- **No decision is approved here.** A recommendation is not a Product Owner authorization; the final approval column in each decision is mandatory.
-- **Decision status separation:** *Approved* = governing MVP execution plan Revision 2 and Melipayamak provider selection (D-04 provider-selection portion only); *Unresolved* = D-01–D-16 options in this packet; *Proposed* = recommendations. No other decision is approved by appearing here.
+- **[Product Owner decision — APPROVED]:** binding Wave 0 product decision recorded from the Product Owner consolidation brief. It is not a recommendation or a pending option.
+- **[Historical recommendation]:** the pre-decision recommendation/analysis preserved below for decision history; it is superseded by the approved decision and is not pending.
+- **Priority:** **P0** = decision was needed before affected implementation or production release; **P1** = before MVP acceptance/launch completeness; **P2** = safely deferrable without compromising MVP correctness or safety.
+- **Status separation:** *Approved* = D-01–D-16 Product Owner decisions recorded in this packet (plus the governing plan). *Unresolved* = operational/legal/vendor details called out per decision. *Historical* = prior options/recommendations retained below for traceability. **No implementation is authorized by an approval alone; a separate implementation authorization is required.**
+- **No silent scope changes:** approved decisions do not remove or weaken any PRD §26 criterion; decision-specific unresolved details and explicitly unauthorized actions are listed under each decision.
 
 ## 1. Verified baseline and evidence summary
 
@@ -44,43 +45,58 @@
 | Export/privacy | `apps/api/src/tenant/business/customers-import.controller.ts` implements import preview/commit; no customer export controller/service was found. Tenant schema has `ConsentRecord` and customer `smsOptOut`/`marketingOptIn`, but no privacy export/deletion/retention workflow was found. |
 | Hosting/ops | `docker-compose.yml` is development-only (S3Mock, mock SMS, local servers); `infrastructure/nginx/nginx.conf` proxies `/api/` to an upstream root, which does not match API `/api/v1` paths unless rewritten; `infrastructure/monitoring/` contains only `.gitkeep`. `docs/architecture/infrastructure.md` records production topology and RPO/RTO targets but ADR-007 remains Proposed. |
 
-## 2. Decision priority and dependency map
+## 2. Approved decision register
 
-| Decision | Priority | Primary affected plan work / acceptance |
+All sixteen Wave 0 decisions are **APPROVED** by the Product Owner. The approved text, implementation constraints, unresolved operational details, legal/compliance dependencies and explicitly unauthorized actions are recorded in section 3 for each decision. Approval is not implementation authorization.
+
+| Decision | Product Owner status | Key unresolved detail |
 |---|---|---|
-| D-01 Hosting/residency | **P0** | W3-1/W3-2; criteria 2, 3, 4, 8, 18, 20 |
-| D-02 Domain/brand/DNS | **P0** | W3-2; D-03; criteria 1, 20 |
-| D-03 Email provider/sender | **P0** (if D-14 uses email) | W2-1; criterion 1/security |
-| D-04 Melipayamak account/sender/credits | **P0** | W2-2; criteria 14, 15 |
-| D-05 Commercial model/tiers | **P1** (P0 if paid public launch) | §18 platform scope; paid launch gating |
-| D-06 Privacy/consent/retention/deletion | **P0** | W2-3; criteria 8/9/20; legal gate |
-| D-07 Payment gateway/tax | **P2** for free/controlled pilot; **P0/P1 before paid launch** | Post-MVP/paid launch; D-05/D-13 |
-| D-08 Responsive web vs basic PWA | **P0** | W1-7/W4-2; criterion 19 |
-| D-09 Support access gateway | **P0** for launch posture | W2-5; criterion 20; PRD §17 |
-| D-10 SLA/RPO/RTO/monitoring/on-call | **P0** | W3-3/W3-4; criteria 18, 20 |
-| D-11 Dashboard/report metric definitions | **P0** | W1-4; criterion 16 |
-| D-12 Appointment MVP scope | **P0** | W1-6; criterion 10/11 |
-| D-13 Receipt and expense fields | **P1** | W1-8; PRD §14 completeness |
-| D-14 Verification/registration/recovery channel | **P0** | W2-1/W2-4; criterion 1; D-03/D-04 |
-| D-15 Tenant deletion/retirement/retention | **P0** | W1-5; criterion 17; D-06 |
-| D-16 CRM vs privacy export | **P0** | W1-2/W2-3; PRD §6/§20; D-06 |
+| D-01 Hosting and data residency | **Option A — APPROVED** | Actual vendor and region. |
+| D-02 Brand and domain | **Option C — APPROVED** | Brand identity/name and visual assets. |
+| D-03 Email delivery | **Option B — APPROVED** | Transactional provider and account. |
+| D-04 SMS | **Option A — APPROVED** | Account/contract readiness. |
+| D-05 Commercial model | **Option A — APPROVED** | Pilot tenant limit and resource quotas. |
+| D-06 Privacy, consent and retention | **Option B — APPROVED** | Exact retention period per data class. |
+| D-07 Payment gateway | **Option A — APPROVED** | Exact payment-method/settlement-status enumerations and UI. |
+| D-08 PWA | **Option B — APPROVED** | Exact offline shell page/content and UX. |
+| D-09 Support access | **Option B — APPROVED** | Grant requester/approver roles and workflow. |
+| D-10 Backup and disaster recovery | **Option A — APPROVED** | Backup cadence/retention/offsite. |
+| D-11 Dashboard metrics | **Option A — APPROVED** | Exact formulas/windows for 'returning', 'new', revenue (gross/net/refunds), cancellation/no-show, popular services and employee performance. |
+| D-12 Appointment waiting list | **Option A — APPROVED** | Waiting-list states/priority fields, expiry/cleanup and notification behavior. |
+| D-13 Financial records and receipts | **Option A — APPROVED** | Expense categories/field enumerations and report/export format. |
+| D-14 Registration and identity verification | **Option A — APPROVED** | Email provider/account/sender domain (D-03). |
+| D-15 Tenant lifecycle and deletion | **Option B — APPROVED** | Exact grace-period duration. |
+| D-16 CRM export and privacy export | **Option A — APPROVED** | Exact data classes/columns. |
 
-### 2.1 Cross-decision dependency summary
+### 2.1 Dependency summary (approved decisions)
 
-- **D-01 + D-02 + D-03:** hosting location, canonical domain and email sender domain must be selected as one compatible package; email authentication (SPF/DKIM/DMARC), cookies/CORS, TLS and data residency depend on it.
-- **D-04:** Melipayamak is fixed and must not be reopened; D-04 only sets account/contract readiness, sender line(s), credit/pricing, dispatch/cost limits and delivery reconciliation. D-14 phone verification, if selected, consumes the same Melipayamak account/sender/credit controls; marketing remains disabled.
-- **D-06 + D-15 + D-16:** one retention/deletion vocabulary must cover customer data, tenant retirement, exports and backups. D-15 cannot purge before D-06 policy and D-16 privacy-request/export obligations are resolved; privacy export is not a substitute for deletion and must not bypass CRM authorization.
-- **D-08:** the PRD header/§22 says “Responsive Web / PWA,” testing-strategy §7.1 journey 12 expects install/offline shell, and current web has no manifest/service worker; D-08 must choose the boundary without silently expanding Phase 3 Advanced PWA.
-- **D-14:** current email-verification contract and tests remain unchanged until explicit owner decision; PRD §4 allows email and/or phone while testing-strategy §7.1 says phone verification. D-03 and D-04 dependencies vary by selected channel.
-- **D-05 + D-07:** a free/controlled pilot can defer paid subscription/gateway work; a paid public launch makes D-05, D-07 and likely entitlement enforcement launch blockers. Do not describe one as the other.
-- **D-09 + D-10:** support access must be default-deny/audited, and the availability/backup/on-call model must be agreed before the production security/operations gate; both require D-01/D-02 infrastructure and monitoring/alert ownership.
+- **D-01 + D-02 + D-03:** hosting/residency is conditional/preferred, not an irrevocable vendor choice; brand/domain follows brand selection and checks (no purchase/DNS action); email is provider-independent via a specialized transactional provider, with provider/domain/cost unresolved.
+- **D-04:** Melipayamak remains fixed; transactional-only, with account/sender/credit/limits/reconciliation unresolved; marketing stays disabled; no live activation.
+- **D-05 + D-07:** controlled free pilot with invitations/administrator approval; no paid subscriptions, online subscription payments or payment gateway in MVP; recorded manual payments only.
+- **D-06 + D-15 + D-16:** structured data-class retention/consent/opt-out/dry-run deletion/legal hold integrates with staged tenant retirement and the shared `CustomerExportService`; exact legal periods/data classes and destructive purge remain unresolved/unauthorized.
+- **D-08:** responsive web + basic installable PWA with a static read-only offline shell; no authenticated tenant data in service-worker cache; advanced PWA stays Phase 3.
+- **D-09 + D-10:** minimum ADR-014 default-deny read-only support gateway (no export/mutation/impersonation/direct DB); RPO/RTO are target objectives with required measured restore-drill evidence, monitoring, alerts and a named incident owner.
+- **D-11 + D-12 + D-13 + D-14:** approved dashboard metric set (returning vs cohort explicitly separated); waiting list included in MVP per PRD §9; operational financial records with no tax-invoice claim; email-only verification/recovery preserving existing email auth contracts/tests.
 
+### 2.2 Approved scope boundaries
 
----
+- The approved decisions do not remove or weaken any PRD §26 criterion. Where approved scope adds work (for example D-12 waiting list and D-08 basic PWA), the execution plan records the impact and traceability.
+- The approved 20/20 MVP gate, Phase 2/Phase 3 exclusions and all explicit non-authorizations remain in force.
+- No implementation, provider activation, deployment, payment gateway, marketing SMS, phone OTP, destructive deletion/purge or domain/DNS action is authorized by these decisions.
 
 ## 3. Decision dossiers
 
 ## D-01 — Production hosting and data residency
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Iran is the preferred production hosting location, conditional on legal/data-residency obligations, PostgreSQL and object-storage capabilities, backup/restore, network reliability, security, cost, scalability, vendor risk and migration/exit criteria. A foreign datacenter is acceptable if Iran cannot satisfy the required criteria. This is not an irrevocable vendor selection or deployment authorization.
+- **Implementation constraints:** The chosen hosting must support the database-per-tenant PostgreSQL topology, PgBouncer/connection management, private S3-compatible object storage, workers, backups/restore and the required security/residency controls. ADR-007 must record the qualified outcome. Production deployment requires a qualified vendor/region and evidence; the preference is conditional, not a deployment authorization.
+- **Unresolved operational details:** Actual vendor and region; legal/data-residency qualification; PostgreSQL/object-storage capability evidence; backup/restore capability; network reliability; security posture; cost and scalability; vendor-risk assessment; exit/migration plan; ADR-007 outcome; which data classes and backups must remain in Iran.
+- **Legal/compliance dependencies:** Iran/foreign data-residency, cross-border transfer, data-processing and contractual obligations; privacy/DPA review required before selection. No legal determination is made in this record.
+- **Explicitly unauthorized actions:** No hosting purchase, account creation, production deployment, vendor contract, migration/exit commitment, DNS/TLS change or credential creation is authorized. No final vendor selection beyond the conditional preference is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Evaluate and choose where the control plane, tenant PostgreSQL databases, Redis/queues, workers and S3-compatible object storage will run in production, including any legal data-residency requirement. **Iran hosting is a conditional preferred option pending evidence, not an irrevocable architectural decision.**
@@ -121,10 +137,20 @@
 
 **Reversibility and migration cost:** Provider selection is high transition cost: moving data requires database export/restore, object replication and DNS/TLS changes. Design for PostgreSQL-standard dumps and S3-compatible APIs; avoid proprietary managed-only features in critical paths. Residency changes have legal/privacy consequences and must be treated as a new decision/DPIA review. Prefer short/exit-friendly contracts and a documented exit rehearsal.
 
-**Recommendation and justification:** [Recommendation — conditional preferred option] **Option A — Iranian managed cloud with S3-compatible private object storage, PostgreSQL/PgBouncer, Redis and separate API/web/worker deployment, using Compose + Nginx for v1 — IF legal/data-residency and the evidence criteria above pass.** This is expected to fit the Persian initial market, local latency and ADR-001/ADR-007 team-size assumptions, but it is **not** an irrevocable decision and no vendor is selected here. If legal review or PostgreSQL/S3/backup/network/security/cost/exit evidence fails, evaluate B or C (or a hybrid) against the same criteria and record a superseding ADR. Do not commit to multi-year lock-in or launch production before evidence and owner approval are recorded.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation — conditional preferred option] **Option A — Iranian managed cloud with S3-compatible private object storage, PostgreSQL/PgBouncer, Redis and separate API/web/worker deployment, using Compose + Nginx for v1 — IF legal/data-residency and the evidence criteria above pass.** This is expected to fit the Persian initial market, local latency and ADR-001/ADR-007 team-size assumptions, but it is **not** an irrevocable decision and no vendor is selected here. If legal review or PostgreSQL/S3/backup/network/security/cost/exit evidence fails, evaluate B or C (or a hybrid) against the same criteria and record a superseding ADR. Do not commit to multi-year lock-in or launch production before evidence and owner approval are recorded.
 
-**Explicit Product Owner approval required:** Approve the evaluated hosting category/provider/region, legal/residency opinion and DPA, production/staging locations, budget/contract/term, vendor risk acceptance, evidence review findings, D-01 criteria scorecard, and the decision to accept ADR-007 (or supersede it). Record owner, date, provider/region, approved exceptions and exit plan; no option is approved merely because it is recommended here.
+**Historical approval question (resolved by Product Owner decision above):** Approve the evaluated hosting category/provider/region, legal/residency opinion and DPA, production/staging locations, budget/contract/term, vendor risk acceptance, evidence review findings, D-01 criteria scorecard, and the decision to accept ADR-007 (or supersede it). Record owner, date, provider/region, approved exceptions and exit plan; no option is approved merely because it is recommended here.
 ## D-02 — Domain, brand, DNS and TLS ownership
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option C).**
+
+- **Product Owner-approved decision:** Brand identity and domain selection are independent decisions. Select the brand first; domain registration and DNS configuration follow availability, market and legal checks. No domain purchase or DNS change is authorized.
+- **Implementation constraints:** Brand and domain must be recorded separately. The eventual canonical origin must support web, API/email links, cookies/CORS and TLS; staging/production hostnames must be decided before W2-1/W3-2. No domain or DNS action is taken by this documentation task.
+- **Unresolved operational details:** Brand identity/name and visual assets; final canonical domain; registrar and DNS account owner; TLS ownership; domain availability, market and legal/trademark checks; whether API is same-origin path routing; staging hostname; brand launch approval.
+- **Legal/compliance dependencies:** Brand/trademark/name availability and market/legal checks; privacy/terms contact and identity requirements; domain registration eligibility.
+- **Explicitly unauthorized actions:** No domain purchase/registration, registrar account, DNS record, TLS certificate, brand launch or external communication is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Choose the public brand/domain, production and staging DNS names, TLS ownership, and whether API routes use one origin or a separate API hostname.
@@ -149,11 +175,21 @@
 
 **Reversibility and migration cost:** Changing the canonical domain later breaks cookies, email links, verified sender DNS, stored URLs and customer bookmarks; choose early. Brand rename is moderate-high; canonical redirects can mitigate but DNS/email reputation and user data links require migration planning. TLS/DNS provider switches are lower risk if using standard DNS and certificate automation.
 
-**Recommendation and justification:** [Recommendation] **Option A — one branded production origin plus a separate staging subdomain; same-origin `/api/v1` path routing behind Nginx; no per-tenant custom domains in MVP.** It minimizes cross-origin/cookie failure modes, fits the current Next.js/Nginx architecture, and supports email sender alignment. The Product Owner must choose the actual brand/domain; this packet does not invent one. If a future brand/business requirement requires `api.` isolation or custom domains, treat it as a separate ADR/scope change.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — one branded production origin plus a separate staging subdomain; same-origin `/api/v1` path routing behind Nginx; no per-tenant custom domains in MVP.** It minimizes cross-origin/cookie failure modes, fits the current Next.js/Nginx architecture, and supports email sender alignment. The Product Owner must choose the actual brand/domain; this packet does not invent one. If a future brand/business requirement requires `api.` isolation or custom domains, treat it as a separate ADR/scope change.
 
-**Explicit Product Owner approval required:** Brand name, canonical production domain, staging domain, DNS registrar/provider and ownership, TLS certificate method/renewal owner, whether API is same-origin or separate hostname, support/admin subdomain restrictions, and approval of the Nginx `/api` prefix correction.
+**Historical approval question (resolved by Product Owner decision above):** Brand name, canonical production domain, staging domain, DNS registrar/provider and ownership, TLS certificate method/renewal owner, whether API is same-origin or separate hostname, support/admin subdomain restrictions, and approval of the Nginx `/api` prefix correction.
 
 ## D-03 — Transactional email provider and sender configuration
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option B).**
+
+- **Product Owner-approved decision:** Use a specialized transactional email provider through a provider-independent adapter. Registration verification and password recovery use email. Provider, account, sender domain and cost remain implementation details to resolve.
+- **Implementation constraints:** Implement a real provider-independent mail adapter; use mock only in tests; production must fail closed without a real transport. Add SPF/DKIM/DMARC and sender configuration, delivery/error handling and bounded retries; email templates/links must match D-14. No marketing email.
+- **Unresolved operational details:** Transactional provider and account; sender domain/address; DNS authentication; cost/quotas; data-processing terms; delivery/webhook handling; staging mailbox; exact templates and recovery security settings; provider residency.
+- **Legal/compliance dependencies:** Provider DPA/data-processing and residency terms; privacy/consent wording; email communication/terms requirements. No provider is selected by this record beyond the approved provider-independent adapter approach.
+- **Explicitly unauthorized actions:** No provider signup, purchase, sender-domain DNS change, live email activation or credential access is authorized; no marketing email; no silent fallback to mock in production.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0 if D-14 selects email or password recovery by email; otherwise P1 for notification/security links.  
 **Decision statement:** Select the transactional email provider class and sender/domain authentication configuration for registration, verification, password recovery and security notifications, while retaining fail-closed behavior.
@@ -178,11 +214,21 @@
 
 **Reversibility and migration cost:** Provider swap is moderate: business logic uses `MailTransport`, so an adapter replacement is feasible, but sender domain reputation, templates, webhook contracts, DNS records and in-flight tokens/retries need migration. Keep provider-neutral templates/storage and avoid vendor-only tracking links in auth-critical paths. Choose a provider with exportable delivery logs and standard SMTP/HTTP APIs.
 
-**Recommendation and justification:** [Recommendation] **Option A — a managed HTTP transactional email provider with an owner-selected vendor, verified sender domain/SPF/DKIM/DMARC, delivery webhooks and fail-closed startup — only if D-14 includes email verification or email password recovery.** If D-14 selects phone-only and no email notifications are needed, defer D-03 to P1 and keep production mock rejection. Do not self-host SMTP for MVP; its deliverability/ops risk is disproportionate. The vendor is a Product Owner/procurement decision; this packet does not select a brand.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — a managed HTTP transactional email provider with an owner-selected vendor, verified sender domain/SPF/DKIM/DMARC, delivery webhooks and fail-closed startup — only if D-14 includes email verification or email password recovery.** If D-14 selects phone-only and no email notifications are needed, defer D-03 to P1 and keep production mock rejection. Do not self-host SMTP for MVP; its deliverability/ops risk is disproportionate. The vendor is a Product Owner/procurement decision; this packet does not select a brand.
 
-**Explicit Product Owner approval required:** D-14 channel dependency, provider/vendor and contract, sender address/display name/domain, DNS records (SPF/DKIM/DMARC), retry/rate limits, delivery webhook endpoint, data-processing/retention terms, and production fail-closed configuration.
+**Historical approval question (resolved by Product Owner decision above):** D-14 channel dependency, provider/vendor and contract, sender address/display name/domain, DNS records (SPF/DKIM/DMARC), retry/rate limits, delivery webhook endpoint, data-processing/retention terms, and production fail-closed configuration.
 
 ## D-04 — Melipayamak account, sender lines, credit, pricing and delivery reconciliation
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Melipayamak remains the selected provider; do not reopen provider selection. Use the existing account if feasible, with a transactional sender line, controlled volume/cost limits, delivery reconciliation where supported, and protection against uncontrolled retries. Marketing SMS remains disabled until explicit consent. No live SMS activation or credit purchase is authorized.
+- **Implementation constraints:** Keep the Melipayamak adapter and durable outbox/idempotency/reconciliation architecture; separate transactional from marketing; hard-disable marketing until separate approval and valid consent; use explicit configuration gates and dispatch/cost limits; no phone OTP (D-14 is email-only).
+- **Unresolved operational details:** Account/contract readiness; sender line(s); credit/pricing; dispatch/cost caps; delivery-status callbacks or polling support; retry and unknown-state reconciliation details; test-number/allowed-recipient process; operational owner; credential provisioning (not performed).
+- **Legal/compliance dependencies:** SMS consent/opt-out, transactional-vs-marketing rules, telecom/content requirements and provider data-processing terms; marketing consent must be explicit and separately approved.
+- **Explicitly unauthorized actions:** No live SMS activation, credit purchase, marketing SMS, provider switch/re-evaluation, credential access/change or uncontrolled dispatch is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Confirm and operationalize the already-selected **Melipayamak** provider: account/contract readiness, sender line(s), credit/pricing limits, dispatch limits/cost controls, and delivery-status callback/reconciliation. **Melipayamak provider selection is final and must not be reopened.**
@@ -207,12 +253,22 @@
 
 **Reversibility and migration cost:** Provider selection is final; changing away later would reopen commercial/contract and code design and is not planned. Operational limits/sender lines/credit caps are configurable and reversible; message history/status data and credit ledger need retention policy (D-06) and must not be discarded blindly. Keep the provider interface/outbox abstraction to allow future provider work only through a new ADR, not silently.
 
-**Recommendation and justification:** [Recommendation] **Option A (with staging allowlist first as an operational step): enable Melipayamak for transactional SMS only, with a dedicated transactional sender line, prepaid/credit cap, daily/monthly dispatch limits, allowlist test numbers first, delivery-status reconciliation and a kill switch; marketing stays hard-disabled.** This satisfies criterion 14 with cost/abuse controls and aligns with the fixed provider and current adapter. Do not reopen provider selection or enable marketing/campaigns. If account/sender/credit readiness is delayed, D-04 owner must accept a schedule impact; a paid/public launch should not claim SMS readiness without live evidence.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A (with staging allowlist first as an operational step): enable Melipayamak for transactional SMS only, with a dedicated transactional sender line, prepaid/credit cap, daily/monthly dispatch limits, allowlist test numbers first, delivery-status reconciliation and a kill switch; marketing stays hard-disabled.** This satisfies criterion 14 with cost/abuse controls and aligns with the fixed provider and current adapter. Do not reopen provider selection or enable marketing/campaigns. If account/sender/credit readiness is delayed, D-04 owner must accept a schedule impact; a paid/public launch should not claim SMS readiness without live evidence.
 
-**Explicit Product Owner approval required:** Melipayamak account/contract confirmation (provider fixed), sender line(s), credit/pricing/limits, dispatch caps, cost-control owner, delivery webhook/callback endpoint and retry policy, allowlist/test numbers, transactional content/template authorization, whether D-14 phone verification uses this account, and confirmation that marketing remains disabled.
+**Historical approval question (resolved by Product Owner decision above):** Melipayamak account/contract confirmation (provider fixed), sender line(s), credit/pricing/limits, dispatch caps, cost-control owner, delivery webhook/callback endpoint and retry policy, allowlist/test numbers, transactional content/template authorization, whether D-14 phone verification uses this account, and confirmation that marketing remains disabled.
 
 
 ## D-05 — Initial commercial model, subscription tiers and free-tier limits
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Controlled, free pilot using invitations or administrator approval. Limit pilot tenants and resource consumption. No paid subscriptions or online subscription payments in MVP. Keep architecture extensible for future paid plans. This does not authorize public registration or pilot launch.
+- **Implementation constraints:** Gate registration/onboarding through invitations or administrator approval; enforce pilot tenant/resource limits; no subscription/billing implementation or entitlements; preserve future extensibility. Pilot access is not public registration.
+- **Unresolved operational details:** Pilot tenant limit and resource quotas; invitation/administrator-approval workflow and approver; pilot duration/terms/support; exit/graduation criteria; how pilot limits are measured and enforced; legal terms for pilot participants.
+- **Legal/compliance dependencies:** Pilot terms/privacy/consent and data-processing obligations; no paid consumer/subscription terms are approved. Legal review required before real participant data.
+- **Explicitly unauthorized actions:** No public registration, public launch, invitation issuance, paid plans, subscription/payment implementation, billing commitments or marketing are authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P1 generally; **P0 if the first public launch is paid**.  
 **Decision statement:** Decide whether the first public launch is a free/controlled pilot, a manually invoiced paid pilot, or a subscription-billed public launch; define initial tiers/free-tier limits and whether entitlement enforcement is in MVP.
@@ -237,11 +293,21 @@
 
 **Reversibility and migration cost:** A→B/C can be staged with a plan/tier migration, but early pilot tenants need explicit terms and data mapping. Pricing changes are reversible; plan-entitlement schema migrations and grandfathering are moderate. C→A requires refund/cancellation/notice planning; avoid promising lifetime free terms casually.
 
-**Recommendation and justification:** [Recommendation] **Option A — launch as an invite-only controlled pilot with explicit pilot terms, manually approved participation and no paid checkout; defer subscription/billing implementation until D-05/D-07 are separately approved.** This preserves MVP correctness and avoids shipping unvalidated billing/entitlement code. If the Product Owner requires revenue at launch, choose B (manual invoicing) and make plan limits/terms explicit and audited; do not open a paid public launch on C without a separate scope, budget and security review. This distinction must be stated in any public launch decision.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — launch as an invite-only controlled pilot with explicit pilot terms, manually approved participation and no paid checkout; defer subscription/billing implementation until D-05/D-07 are separately approved.** This preserves MVP correctness and avoids shipping unvalidated billing/entitlement code. If the Product Owner requires revenue at launch, choose B (manual invoicing) and make plan limits/terms explicit and audited; do not open a paid public launch on C without a separate scope, budget and security review. This distinction must be stated in any public launch decision.
 
-**Explicit Product Owner approval required:** Commercial model (free/pilot/manual/paid), tier names/limits (including FREE customer limit Q8), trial duration/eligibility, whether entitlement enforcement is required in MVP, manual invoicing/tax responsibility, pilot terms/communications, and approval to defer full subscription/billing (or authorize new scope).
+**Historical approval question (resolved by Product Owner decision above):** Commercial model (free/pilot/manual/paid), tier names/limits (including FREE customer limit Q8), trial duration/eligibility, whether entitlement enforcement is required in MVP, manual invoicing/tax responsibility, pilot terms/communications, and approval to defer full subscription/billing (or authorize new scope).
 
 ## D-06 — Privacy, consent, retention and deletion policies
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option B).**
+
+- **Product Owner-approved decision:** Use structured data-class retention policies, auditable consent records, opt-out enforcement, scheduled deletion/anonymization with dry-run capability, and legal-hold support. Integrate with D-15 tenant retirement and D-16 exports. Do not execute destructive automated deletion until legal retention periods and policies are approved and validated.
+- **Implementation constraints:** Define a data-class retention matrix; append-only consent and opt-out audit; enforce consent in SMS/email; scheduled deletion/anonymization with dry-run, approval and logs; legal-hold override; integrate tenant retirement and the shared export engine; preserve financial/audit records as legally required. No destructive run before approval/validation.
+- **Unresolved operational details:** Exact retention period per data class; consent wording and opt-out UX; legal-hold rules; deletion/anonymization schedule; backup-copy handling; privacy policy/terms; dry-run review and validation; owner/DPO approval.
+- **Legal/compliance dependencies:** Privacy/consumer/medical/financial record retention, consent, DPA, cross-border and legal-hold obligations; privacy policy/terms. Legal review is required before real data or destructive deletion.
+- **Explicitly unauthorized actions:** No destructive automated deletion/anonymization, real-customer-data launch, marketing use, unapproved policy change or legal-hold disablement is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Approve the privacy/consent policy and the retention/deletion rules for customer profiles, sessions/photos, financial/audit records, SMS consent, export artifacts and backups.
@@ -265,11 +331,21 @@
 
 **Reversibility and migration cost:** Retention durations can change prospectively but accidental deletion is irreversible; use grace period, dry-run, legal hold and audit. Changing deletion semantics after data is purged cannot be undone; changing backup retention requires backup lifecycle migration. Consent records should be append-only; avoid rewriting history. Exports must expire and deletion must account for copies (D-16).
 
-**Recommendation and justification:** [Recommendation] **Option B, staged: approve a written privacy/retention policy and implement the structured workflow, with the initial launch using soft-delete/anonymization, a configurable grace period (proposed default 30 days subject to legal approval), configurable per-class retention, retention dry-run and audited deletion; do not admit real customer data until D-06, D-15 and D-16 are approved.** The existing consent schema should be preserved, with no automated destructive purge until legal owner approval and dry-run evidence. This balances compliance and safety; Option A is acceptable only as a short, explicitly approved pilot and must not be described as full PRD §20 compliance.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option B, staged: approve a written privacy/retention policy and implement the structured workflow, with the initial launch using soft-delete/anonymization, a configurable grace period (proposed default 30 days subject to legal approval), configurable per-class retention, retention dry-run and audited deletion; do not admit real customer data until D-06, D-15 and D-16 are approved.** The existing consent schema should be preserved, with no automated destructive purge until legal owner approval and dry-run evidence. This balances compliance and safety; Option A is acceptable only as a short, explicitly approved pilot and must not be described as full PRD §20 compliance.
 
-**Explicit Product Owner approval required:** Privacy/terms/DPA content, consent wording and opt-out behavior, data classes and retention durations (customer, photos, sessions, notes, financial/audit, exports, backups), deletion vs anonymization rules, grace period, legal hold process, customer identity-verification method, backup-copy handling, and legal counsel sign-off. D-06 approval must be cross-referenced by D-15 and D-16.
+**Historical approval question (resolved by Product Owner decision above):** Privacy/terms/DPA content, consent wording and opt-out behavior, data classes and retention durations (customer, photos, sessions, notes, financial/audit, exports, backups), deletion vs anonymization rules, grace period, legal hold process, customer identity-verification method, backup-copy handling, and legal counsel sign-off. D-06 approval must be cross-referenced by D-15 and D-16.
 
 ## D-07 — Payment gateway and financial/tax treatment
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** No online payment gateway in MVP. Salon staff record customer payments manually, including amount, payment method and settlement status. No customer funds are held or transferred by the platform. No subscription payment gateway.
+- **Implementation constraints:** Payment records are staff-entered operational data (amount/method/settlement status) with permissions/audit; no gateway, card data or fund custody; deposits remain recorded payments; receipts are operational, not tax invoices; no subscription gateway.
+- **Unresolved operational details:** Exact payment-method/settlement-status enumerations and UI; receipt/debt presentation; reconciliation/refund process; tax/receipt treatment and legal numbering; export/report treatment.
+- **Legal/compliance dependencies:** Financial-record retention, receipt/tax rules and consumer-payment obligations; the product must not claim legally compliant official fiscal documents. Finance/legal review required.
+- **Explicitly unauthorized actions:** No online payment gateway, customer funds custody/transfer, card-data storage, subscription payment or official tax-invoice claim is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** **P2** for a free/controlled pilot; **P0/P1 before any paid/public billing, online deposits or tax-invoice commitment**.  
 **Decision statement:** Decide whether MVP uses only recorded/manual payments or also a payment gateway, and approve financial/tax/receipt treatment, reconciliation and settlement responsibility.
@@ -294,11 +370,21 @@
 
 **Reversibility and migration cost:** Manual-to-gateway migration requires mapping existing payments/receipts, avoiding double counting, and reconciling historical records; gateway-to-gateway migration requires provider contract/report migration and webhook/reference mapping. Tax/invoice numbering changes are hard to reverse/comply retrospectively. Choose A for MVP to avoid premature integration; if choosing B/C, preserve provider-neutral payment records.
 
-**Recommendation and justification:** [Recommendation] **Option A for the first public MVP launch if it is a free/controlled pilot: keep manual/recorded payments, refunds and basic receipts; do not integrate a payment gateway or automated tax billing before launch.** If the Product Owner requires paid public launch or online deposits, D-05 and D-07 become gating and should be authorized as separate scope with vendor/PCI/tax review; do not claim a free pilot includes paid billing. This aligns PRD §14’s “basic financial tracking, not full accounting” and the currently absent billing implementation.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A for the first public MVP launch if it is a free/controlled pilot: keep manual/recorded payments, refunds and basic receipts; do not integrate a payment gateway or automated tax billing before launch.** If the Product Owner requires paid public launch or online deposits, D-05 and D-07 become gating and should be authorized as separate scope with vendor/PCI/tax review; do not claim a free pilot includes paid billing. This aligns PRD §14’s “basic financial tracking, not full accounting” and the currently absent billing implementation.
 
-**Explicit Product Owner approval required:** Whether MVP is free/pilot vs paid, whether any online payment/deposit is required at launch, gateway provider/merchant/tax treatment if B/C/D, refund/chargeback policy, invoice numbering/tax fields (D-13), settlement/reconciliation owner, and approval to defer D-07.
+**Historical approval question (resolved by Product Owner decision above):** Whether MVP is free/pilot vs paid, whether any online payment/deposit is required at launch, gateway provider/merchant/tax treatment if B/C/D, refund/chargeback policy, invoice numbering/tax fields (D-13), settlement/reconciliation owner, and approval to defer D-07.
 
 ## D-08 — Responsive mobile web versus basic PWA scope
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option B).**
+
+- **Product Owner-approved decision:** Responsive web plus a basic installable PWA. Static/read-only offline shell only. No offline data writes, background synchronization or push notifications. Advanced PWA remains Phase 3. Authenticated tenant data must not be cached by the service worker.
+- **Implementation constraints:** Implement responsive 360px web plus manifest/icons/installability and a static read-only offline shell; test install/offline shell; service worker must not cache authenticated tenant data; no offline writes/background sync/push; advanced PWA excluded. W1-7/W4-2 acceptance must include the approved basic-PWA tests.
+- **Unresolved operational details:** Exact offline shell page/content and UX; brand assets/icons (dependent on D-02); supported install browsers; service-worker update/cache-version policy; Lighthouse/mobile measurement environment; security review of static shell.
+- **Legal/compliance dependencies:** No tenant/customer data in the offline shell; brand/trademark asset use requires D-02; privacy review of any static content.
+- **Explicitly unauthorized actions:** No offline data writes, background sync, push notifications, authenticated-data caching, advanced PWA/Phase-3 scope or brand/domain assets are authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Choose the MVP mobile/PWA boundary: (1) responsive mobile web only; (2) responsive + basic PWA installability/read-only offline shell; or (3) advanced PWA (Phase 3 unless PRD changed).
@@ -323,12 +409,22 @@
 
 **Reversibility and migration cost:** A→B is moderately reversible/upgradable: add static PWA later without data model changes, but users may have cached old pages. B→A requires removing service worker and ensuring clients update/clear caches; cache versioning/migration is required. B→C is a larger architecture change (offline data/sync/push). Developer must not promise offline functionality before cache/update strategy is tested.
 
-**Recommendation and justification:** [Recommendation] **Option B — responsive mobile web plus basic PWA (installability + static read-only offline shell), with advanced PWA explicitly out of MVP and Phase 3 untouched.** This is the only option consistent with PRD §22 “PWA,” testing-strategy §7.1 journey 12 and §7.2 Chromium+WebKit without redefining the approved PRD; it limits scope to installability/offline shell, not offline writes/sync/push. If the Product Owner chooses A, they must explicitly approve the PRD §22/testing-strategy deviation and record acceptance of criterion 19 without PWA journey 12; this packet does not make that decision.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option B — responsive mobile web plus basic PWA (installability + static read-only offline shell), with advanced PWA explicitly out of MVP and Phase 3 untouched.** This is the only option consistent with PRD §22 “PWA,” testing-strategy §7.1 journey 12 and §7.2 Chromium+WebKit without redefining the approved PRD; it limits scope to installability/offline shell, not offline writes/sync/push. If the Product Owner chooses A, they must explicitly approve the PRD §22/testing-strategy deviation and record acceptance of criterion 19 without PWA journey 12; this packet does not make that decision.
 
-**Explicit Product Owner approval required:** Choose A/B/C/D explicitly; if B, approve installability + static offline shell only and no offline writes/sync; if A, approve PRD §22 and testing §7.1 journey 12 deviation/amendment; confirm mobile/Lighthouse target, browser matrix (Chromium+WebKit), and whether advanced PWA remains Phase 3.
+**Historical approval question (resolved by Product Owner decision above):** Choose A/B/C/D explicitly; if B, approve installability + static offline shell only and no offline writes/sync; if A, approve PRD §22 and testing §7.1 journey 12 deviation/amendment; confirm mobile/Lighthouse target, browser matrix (Chromium+WebKit), and whether advanced PWA remains Phase 3.
 
 
 ## D-09 — Support-access gateway and launch posture
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option B).**
+
+- **Product Owner-approved decision:** Minimum ADR-014 Support Access Gateway. Default-deny, explicit request/grant/approval, masked and bounded read-only views, time-limited sessions and auditable actions. No export, mutations, impersonation or direct support access to tenant database tables. No unrestricted support access.
+- **Implementation constraints:** Implement the minimum ADR-014 gateway with default-deny, request/grant/approval, masked bounded read-only views, time-limited sessions, audit and platform guard/MFA; DB roles/templates, no raw SQL/credentials; support cannot export; no mutation/impersonation/direct tenant DB table access.
+- **Unresolved operational details:** Grant requester/approver roles and workflow; exact masked fields/view bounds; maximum session duration; network/access path; ticket/reason requirements; audit retention; rollout scope and support training.
+- **Legal/compliance dependencies:** Privacy/access authorization, customer-data minimization, audit-retention and DPA/support terms; customer notice/consent if legally required.
+- **Explicitly unauthorized actions:** No support export, mutation, impersonation, direct tenant database-table access, raw SQL/credential access, unrestricted support access or production support activation is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0 for launch posture; implementation scope may be P0 minimum / P2 full gateway if explicitly deferred.  
 **Decision statement:** Decide whether the MVP launches with a minimum ADR-014 read-only Support Access Gateway, with no tenant-content support access, or with a broader support/impersonation program; define grants, audit, network and data restrictions.
@@ -353,11 +449,21 @@
 
 **Reversibility and migration cost:** A→B can add gateway later without schema/data destructive changes if support roles/views are introduced; but support staff may have developed unsafe habits and PRD gap remains. B→C adds impersonation tokens/UI; B→A requires revoking grants and removing roles/views. D→B requires credential cleanup and incident assessment. Design support views/roles via migrations so future changes are reviewable.
 
-**Recommendation and justification:** [Recommendation] **Option B — implement the minimum ADR-014 read-only, masked, bounded, audited gateway before public launch, with default-deny, no impersonation and no export; defer break-glass/impersonation to a later approved security milestone.** This meets PRD §17’s restricted-by-default requirement and preserves the accepted security architecture without expanding into a broad support-impersonation program. If the Product Owner explicitly chooses A, record a no-support-content launch waiver and a dated post-launch gateway commitment; do not silently claim support management is implemented.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option B — implement the minimum ADR-014 read-only, masked, bounded, audited gateway before public launch, with default-deny, no impersonation and no export; defer break-glass/impersonation to a later approved security milestone.** This meets PRD §17’s restricted-by-default requirement and preserves the accepted security architecture without expanding into a broad support-impersonation program. If the Product Owner explicitly chooses A, record a no-support-content launch waiver and a dated post-launch gateway commitment; do not silently claim support management is implemented.
 
-**Explicit Product Owner approval required:** Choose A/B/C; if B, approve scope (read-only, no impersonation/export), grant duration/approval limits, support staff roles/MFA/SSO, network restrictions, audit/retention, support gateway deployment ownership; if A, sign explicit PRD §17/security gap waiver and post-launch commitment; if C, authorize additional scope/budget.
+**Historical approval question (resolved by Product Owner decision above):** Choose A/B/C; if B, approve scope (read-only, no impersonation/export), grant duration/approval limits, support staff roles/MFA/SSO, network restrictions, audit/retention, support gateway deployment ownership; if A, sign explicit PRD §17/security gap waiver and post-launch commitment; if C, authorize additional scope/budget.
 
 ## D-10 — SLA, RPO/RTO, monitoring, alerting and incident ownership
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Target RPO <= 5 minutes; target RTO < 1 hour. These are engineering/operational objectives, not proven guarantees or an SLA. A real restore drill with measured data loss and recovery time is required before Go-Live. Backup health monitoring, failure alerts and a named incident owner are required. If the selected hosting cannot meet the targets, remediate or obtain an explicit target revision before production.
+- **Implementation constraints:** Treat RPO <=5 minutes and RTO <1 hour as objectives only; implement production backup/PITR, health monitoring/failure alerts, named incident owner and restore-drill evidence; measure actual data loss and recovery time; remediate or obtain explicit target revision if hosting cannot meet targets; no SLA claim.
+- **Unresolved operational details:** Backup cadence/retention/offsite; PITR/restore tooling; monitoring stack and alert thresholds; named incident owner/on-call; measurement method; drill environment/date; hosting capability evidence; target revision if required; budget.
+- **Legal/compliance dependencies:** Backup-copy retention/deletion, privacy/data-residency and any contractual commitments; no contractual SLA is approved by this objective.
+- **Explicitly unauthorized actions:** No claim of proven RPO/RTO, guarantee or SLA; no production Go-Live before a measured restore drill; no disabling/monitoring gaps; no target revision without explicit Product Owner approval.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Approve initial availability and recovery objectives, backup/restore verification requirements, monitoring/alerting baseline, and on-call/incident ownership. **Proposed availability/RPO/RTO values are target objectives, not contractual SLA commitments or proven operational guarantees until measured and approved.**
@@ -395,10 +501,20 @@
 
 **Reversibility and migration cost:** SLA targets and alert thresholds are reversible, but backup retention/encryption/key changes and data-residency/HA choices have migration/legal cost. Moving from A to B is an infrastructure evolution; B to C is a major architecture change. Use standard PostgreSQL dumps + S3 APIs to preserve portability. Do not make a contractual SLA promise without measured evidence and funded operations.
 
-**Recommendation and justification:** [Recommendation — target objectives, not guarantees] **Option A for the first public launch: target 99.5% monthly availability; encrypted daily backups plus PITR/WAL where selected managed PostgreSQL supports it; target RPO ≤5 minutes if measurable (otherwise state 24h honestly, not a 5-minute claim); target RTO <1 hour; at least one current, independently reviewed restore drill with the evidence/pass-fail table above; basic monitoring/alerting; named on-call/escalation; path to 99.9% after measured stability.** This mirrors infrastructure.md’s proposed objectives but treats them as targets to prove. If the Product Owner contracts an SLA or customer guarantee, the exact target, staffing, funding and measured evidence must be separately approved; no 99.9% or uptime commitment is made by this packet.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation — target objectives, not guarantees] **Option A for the first public launch: target 99.5% monthly availability; encrypted daily backups plus PITR/WAL where selected managed PostgreSQL supports it; target RPO ≤5 minutes if measurable (otherwise state 24h honestly, not a 5-minute claim); target RTO <1 hour; at least one current, independently reviewed restore drill with the evidence/pass-fail table above; basic monitoring/alerting; named on-call/escalation; path to 99.9% after measured stability.** This mirrors infrastructure.md’s proposed objectives but treats them as targets to prove. If the Product Owner contracts an SLA or customer guarantee, the exact target, staffing, funding and measured evidence must be separately approved; no 99.9% or uptime commitment is made by this packet.
 
-**Explicit Product Owner approval required:** Approve initial SLA/availability commitment (or explicit no-SLA pilot posture), RPO/RTO target objectives and backup retention/offsite policy, restore cadence and evidence owner, monitoring/alerting stack and on-call/incident escalation owner, customer status-communication policy, budget for HA/DR, and whether 99.9% is required for launch. Approve pass/fail criteria before claiming a target is achieved.
+**Historical approval question (resolved by Product Owner decision above):** Approve initial SLA/availability commitment (or explicit no-SLA pilot posture), RPO/RTO target objectives and backup retention/offsite policy, restore cadence and evidence owner, monitoring/alerting stack and on-call/incident escalation owner, customer status-communication policy, budget for HA/DR, and whether 99.9% is required for launch. Approve pass/fail criteria before claiming a target is achieved.
 ## D-11 — Dashboard and reporting metric definitions
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** MVP dashboard covers today's appointments and statuses; completed, cancelled and no-show appointments; recorded revenue for a selected period; new customers; returning customers; popular services; and operational employee performance. Returning Customer Rate must not be mislabeled as cohort-based Customer Retention Rate. Advanced cohort retention analytics are outside the approved MVP dashboard scope.
+- **Implementation constraints:** Define exact numerator/denominator/date-window/zero and timezone/Jalali rules for each approved metric; label returning-customer metric accurately; distinguish repeat/returning from cohort retention; keep dashboard and reports consistent; preserve financial permission redaction; do not add advanced cohort analytics.
+- **Unresolved operational details:** Exact formulas/windows for 'returning', 'new', revenue (gross/net/refunds), cancellation/no-show, popular services and employee performance; date-range behavior; whether SMS statistics from PRD §16 are in MVP (not listed in approved Option A) and any remaining metric detail.
+- **Legal/compliance dependencies:** Financial-reporting representation and privacy/aggregation; no tax/legal reporting claim; role-based access to financial metrics.
+- **Explicitly unauthorized actions:** No cohort-based Customer Retention Rate claim, advanced cohort analytics/Phase-2 analytics, misleading metric labeling or unapproved dashboard scope expansion is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Approve exact definitions and display scope for PRD §16 dashboard/report metrics, explicitly separating **Repeat Customer Rate** from **cohort-based Customer Retention Rate**, and defining missing SMS statistics, upcoming appointments and date/range behavior.
@@ -436,10 +552,20 @@
 
 **Reversibility and migration cost:** Metric formulas can change but historical reports lose comparability; version/document effective definitions. Repeat rate and cohort retention should be separate fields/labels so one can be added/changed without relabeling the other. Avoid persisting unversioned derived metrics; compute from source where feasible. Changing cohort period/retention N requires recomputation/communication, not data deletion.
 
-**Recommendation and justification:** [Recommendation] **Implement and label the current formula as Repeat Customer Rate using the exact numerator/denominator/range/limitations above; do not call it Customer Retention Rate. If PRD §16’s “Customer Retention Rate” is required at MVP, implement the separate cohort-based metric (recommended initial 90-day retention on monthly first-completed-appointment cohorts) with immature cohorts shown as N/A; otherwise record an explicit PRD §16 retention gap and use Repeat Customer Rate as a clearly labeled proxy, not retention.** Also add upcoming appointments (proposed “today + next 7 days” window, owner approval) and SMS statistics with approved definitions; define inactive cutoff (current stored status or proposed 90-day configurable rule) and document every formula/version in `api-design.md` with exact seeded tests. This preserves the existing documented metrics without conflating two different concepts.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Implement and label the current formula as Repeat Customer Rate using the exact numerator/denominator/range/limitations above; do not call it Customer Retention Rate. If PRD §16’s “Customer Retention Rate” is required at MVP, implement the separate cohort-based metric (recommended initial 90-day retention on monthly first-completed-appointment cohorts) with immature cohorts shown as N/A; otherwise record an explicit PRD §16 retention gap and use Repeat Customer Rate as a clearly labeled proxy, not retention.** Also add upcoming appointments (proposed “today + next 7 days” window, owner approval) and SMS statistics with approved definitions; define inactive cutoff (current stored status or proposed 90-day configurable rule) and document every formula/version in `api-design.md` with exact seeded tests. This preserves the existing documented metrics without conflating two different concepts.
 
-**Explicit Product Owner approval required:** Approve the Repeat Customer Rate label/formula/range/limitations, whether cohort-based Customer Retention Rate is in MVP (and cohort period/N), whether a repeat-rate-only PRD §16 waiver is accepted, upcoming window, SMS statistic definitions, inactive cutoff, date/Jalali/timezone behavior, dashboard vs report placement, permission/financial rules, and every metric/retention deferral. No metric definition is approved by this packet.
+**Historical approval question (resolved by Product Owner decision above):** Approve the Repeat Customer Rate label/formula/range/limitations, whether cohort-based Customer Retention Rate is in MVP (and cohort period/N), whether a repeat-rate-only PRD §16 waiver is accepted, upcoming window, SMS statistic definitions, inactive cutoff, date/Jalali/timezone behavior, dashboard vs report placement, permission/financial rules, and every metric/retention deferral. No metric definition is approved by this packet.
 ## D-12 — Appointment MVP scope
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Waiting list remains in MVP in accordance with PRD section 9. Include customer registration against a service/time window, salon-side management, conversion to a real appointment, duplicate/conflict prevention and relevant concurrency tests. Do not silently defer this feature.
+- **Implementation constraints:** Implement waiting-list schema/API/UI and salon-side management with customer registration against service/time window, conversion to a real appointment, duplicate/conflict prevention, concurrency tests and tenant/permission controls; preserve appointment conflict constraints and the approved PRD §9 appointment scope. Waiting-list customer data must follow consent/retention rules.
+- **Unresolved operational details:** Waiting-list states/priority fields, expiry/cleanup and notification behavior; exact service/time-window UX; duplicate/conflict policy details and conversion edge cases; employee/availability integration; retention/consent integration; implementation estimate and test fixtures.
+- **Legal/compliance dependencies:** Customer consent/privacy for waiting-list data and notifications; retention/deletion under D-06; notification-channel/consent rules (email/SMS) under D-03/D-04/D-14.
+- **Explicitly unauthorized actions:** No silent deferral, no marking criterion 10 complete while waiting list is unimplemented, no public online booking/Phase-2 scope, no online deposits and no unapproved notification channel is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Approve which PRD §9 appointment capabilities are mandatory for MVP launch (day/week/month views, statuses, services, working hours/breaks/holidays, employee availability, recurrence, **waiting list**, deposits/conflicts), and explicitly accept or reject the PRD §9/criterion 10 compliance consequence of any deferral.
@@ -464,11 +590,21 @@
 
 **Reversibility and migration cost:** Adding month/breaks/holidays is reversible/progressive; recurrence expansion and waitlist require schema/migration and data cleanup, moderate migration cost. Removing waitlist later would delete queued customer interest data; design retention/export (D-06) and audit. Changing conflict semantics is high risk; keep GiST exclusion constraints and test rollback. Appointment data should remain portable. If B is selected, adding waitlist later is a new feature/PRD-closure work package; previously issued “criterion 10 verified” evidence would have to be corrected.
 
-**Recommendation and justification:** [Recommendation] **Option A — include waiting-list support in the MVP appointment scope alongside day/week/month, all existing statuses/operations, working hours/employee availability, breaks/holidays, recurring appointments and backend conflict protection; keep deposits as recorded payments (no online gateway).** Waiting lists are explicitly listed in PRD §9, mapped by testing-strategy §15.1 and required for an honest full PRD §9/criterion 10 claim. This aligns with the 20/20 MVP acceptance gate; the added estimated 3–4+ days must be approved as a scope/estimate change. If the Product Owner chooses B (defer waiting list), they must explicitly accept that **criterion 10 is PARTIAL and the release gate/20/20 result is not satisfied unless a written PRD/criterion exception is approved**; the decision packet, acceptance matrix and final report must record that gap—not mark the whole appointment-management criterion complete.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — include waiting-list support in the MVP appointment scope alongside day/week/month, all existing statuses/operations, working hours/employee availability, breaks/holidays, recurring appointments and backend conflict protection; keep deposits as recorded payments (no online gateway).** Waiting lists are explicitly listed in PRD §9, mapped by testing-strategy §15.1 and required for an honest full PRD §9/criterion 10 claim. This aligns with the 20/20 MVP acceptance gate; the added estimated 3–4+ days must be approved as a scope/estimate change. If the Product Owner chooses B (defer waiting list), they must explicitly accept that **criterion 10 is PARTIAL and the release gate/20/20 result is not satisfied unless a written PRD/criterion exception is approved**; the decision packet, acceptance matrix and final report must record that gap—not mark the whole appointment-management criterion complete.
 
-**Explicit Product Owner approval required:** Choose A/B/C/D; approve whether waiting list is in MVP; if B, sign a written PRD §9/criterion 10/20/20-gate exception and record its acceptance-evidence consequence; approve month/breaks/holidays/recurrence scope, deposit/online-payment scope, employee-availability rules, and the D-12 estimate/plan adjustment if A. Confirm test/acceptance mapping (including `appointments/waitlist.spec.ts` or explicit documented absence) before W1-6.
+**Historical approval question (resolved by Product Owner decision above):** Choose A/B/C/D; approve whether waiting list is in MVP; if B, sign a written PRD §9/criterion 10/20/20-gate exception and record its acceptance-evidence consequence; approve month/breaks/holidays/recurrence scope, deposit/online-payment scope, employee-availability rules, and the D-12 estimate/plan adjustment if A. Confirm test/acceptance mapping (including `appointments/waitlist.spec.ts` or explicit documented absence) before W1-6.
 
 ## D-13 — Receipt and expense fields
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** MVP includes operational income and expense records, amount, date, category, description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple export for accounting review. The product must not claim to issue legally compliant tax invoices or official fiscal documents.
+- **Implementation constraints:** Implement operational income/expense records with amount/date/category/description and optional receipt/invoice image attachment; basic reports and simple export; permission/audit and attachment privacy; label receipts/exports as operational; no tax engine/official fiscal numbering.
+- **Unresolved operational details:** Expense categories/field enumerations and report/export format; attachment storage/retention; receipt layout and numbering; accounting-review requirements; tax/legal receipt treatment.
+- **Legal/compliance dependencies:** Financial-record retention, receipt/invoice/tax and privacy obligations; legal/finance review required before any tax or official-document claim.
+- **Explicitly unauthorized actions:** No claim of legally compliant tax invoices/official fiscal documents, no tax/fiscal engine, no commission/payroll/accounting-software scope and no online payment gateway is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P1  
 **Decision statement:** Approve the minimum receipt, expense and debt presentation fields for MVP, including whether formal tax/invoice numbering is required at launch.
@@ -493,11 +629,21 @@
 
 **Reversibility and migration cost:** A→B can add fields/numbering later, but historical receipts may require backfill/numbering policy and tax treatment; B→A removing tax fields is legally/support risky. Keep payment/expense records provider-neutral and auditable. ReceiptKey object migration/lifecycle must follow D-06 retention.
 
-**Recommendation and justification:** [Recommendation] **Option A — MVP uses the existing expense fields and receiptKey attachment, adds expense UI, a derived printable/downloadable payment receipt with customer/payment/amount/method/date/reference and business identity, and a customer debt view; no formal tax invoice numbering or new ledger unless the Product Owner confirms a legal requirement in D-13.** This fulfills the PRD’s basic financial tracking and avoids premature accounting scope; if tax invoices are legally required at launch, choose B and authorize the additional legal/migration work.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — MVP uses the existing expense fields and receiptKey attachment, adds expense UI, a derived printable/downloadable payment receipt with customer/payment/amount/method/date/reference and business identity, and a customer debt view; no formal tax invoice numbering or new ledger unless the Product Owner confirms a legal requirement in D-13.** This fulfills the PRD’s basic financial tracking and avoids premature accounting scope; if tax invoices are legally required at launch, choose B and authorize the additional legal/migration work.
 
-**Explicit Product Owner approval required:** Receipt content/layout/business identity, expense fields and whether receiptKey attachment is enough, debt calculation/display rules, payment method list, discount handling, whether formal numbered tax invoices are required (B), print/download policy, and D-13 deferral approval if A.
+**Historical approval question (resolved by Product Owner decision above):** Receipt content/layout/business identity, expense fields and whether receiptKey attachment is enough, debt calculation/display rules, payment method list, discount handling, whether formal numbered tax invoices are required (B), print/download policy, and D-13 deferral approval if A.
 
 ## D-14 — Email-only, phone-only, or dual-channel registration, verification and recovery
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Email-only registration verification and password recovery. Phone is optional contact data only. Phone OTP/verification is excluded from current MVP. Preserve existing email authentication contracts and tests.
+- **Implementation constraints:** Use email verification and email password recovery through D-03 real transport; keep existing email-verification contract and tests; phone remains optional profile/contact data with no OTP; reconcile testing-strategy phone journey through an approved documentation change; production fail-closed; bounded recovery abuse controls.
+- **Unresolved operational details:** Email provider/account/sender domain (D-03); templates/wording; token expiry/single-use/rate-limit details; staging mailbox; test/documentation reconciliation; production email configuration and support process.
+- **Legal/compliance dependencies:** Privacy/consent, email communication and data-processing terms; account-recovery security obligations.
+- **Explicitly unauthorized actions:** No phone OTP/verification, no phone-based password recovery, no silent change to existing email auth contracts/tests, no provider activation without separate authorization and no bypass of verification is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Explicitly choose the required registration/identity-verification channel(s), whether email and phone are both mandatory, and the password-recovery channel(s); authorize any resulting contract/test change.
@@ -522,11 +668,21 @@
 
 **Reversibility and migration cost:** A→B/C requires schema/API/UI changes and user migration; if current email-verified users exist, changing required channels needs grandfathering/migration. B/C→A may require removing/optionalizing phone verification and updating recovery; users may rely on phone. Data migration must preserve user identity/uniqueness and tenant membership. Email/phone tokens can coexist, but policy and tests must define recovery priority; plan migrations with dual-read/feature gating and rollback where possible.
 
-**Recommendation and justification:** [Recommendation] **Option A — email-only verification and email password recovery for the first MVP launch; keep phone as optional contact data and do not implement phone OTP until a later explicit increment.** Justification: PRD §4 permits “email and/or phone”; current code/tests are email-based; this preserves existing auth contracts, avoids coupling onboarding to Melipayamak/SMS cost and the currently disabled real SMS gate, and minimizes security/operational surface. If the Product Owner prioritizes phone-first onboarding, choose B and explicitly authorize the required contract/test migration and W2-2 readiness; C/D should be chosen only with a clear product justification and additional scope. The testing-strategy phone-verification journey must be updated to the approved channel after decision, not silently ignored.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — email-only verification and email password recovery for the first MVP launch; keep phone as optional contact data and do not implement phone OTP until a later explicit increment.** Justification: PRD §4 permits “email and/or phone”; current code/tests are email-based; this preserves existing auth contracts, avoids coupling onboarding to Melipayamak/SMS cost and the currently disabled real SMS gate, and minimizes security/operational surface. If the Product Owner prioritizes phone-first onboarding, choose B and explicitly authorize the required contract/test migration and W2-2 readiness; C/D should be chosen only with a clear product justification and additional scope. The testing-strategy phone-verification journey must be updated to the approved channel after decision, not silently ignored.
 
-**Explicit Product Owner approval required:** Choose A/B/C/D; verification channel(s) and mandatory/optional rule; password-recovery channel(s); approve any change to existing email-verification contracts/tests; if B/C/D, approve Melipayamak use for OTP, SMS budget/credit limits, phone-number handling, and migration/rollback plan; confirm testing-strategy §7.1 journey update.
+**Historical approval question (resolved by Product Owner decision above):** Choose A/B/C/D; verification channel(s) and mandatory/optional rule; password-recovery channel(s); approve any change to existing email-verification contracts/tests; if B/C/D, approve Melipayamak use for OTP, SMS budget/credit limits, phone-number handling, and migration/rollback plan; confirm testing-strategy §7.1 journey update.
 
 ## D-15 — Tenant deletion, lifecycle retirement, retention and purge policy
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option B).**
+
+- **Product Owner-approved decision:** Staged lifecycle: suspend tenant without deleting its data; allow export/recovery during a defined grace period; after the grace period, delete or anonymize according to approved legal retention policy; audit administrative actions; backups expire according to their own retention cycle. Exact grace period, financial-record retention and final deletion schedule remain unresolved pending legal review. No destructive purge is authorized.
+- **Implementation constraints:** Implement audited suspend/reactivate/lifecycle states without data deletion on suspension; export/recovery during grace; after approved grace, delete/anonymize per legal retention; audit admin actions; backups expire on their own cycle; integrate D-06/D-16; no destructive purge until legal policy and validation.
+- **Unresolved operational details:** Exact grace-period duration; financial-record retention; final deletion/anonymization schedule; legal-hold handling; purge job validation; backup-expiry alignment; reactivation rules; notification/evidence requirements; legal review.
+- **Legal/compliance dependencies:** Tenant/customer data retention, financial-record, privacy, backup and legal-hold obligations; cross-border/residency; legal review required before purge.
+- **Explicitly unauthorized actions:** No destructive purge, data deletion outside an approved workflow, bypass of grace period, or unapproved retention/deletion schedule is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Define the tenant deletion/lifecycle retirement states, confirmation/authorization process, grace/retention period, data/backup deletion rules and purge ownership; decide whether any physical delete occurs at MVP launch.
@@ -551,11 +707,21 @@
 
 **Reversibility and migration cost:** Soft retire is reversible before purge (reactivate); after purge, irreversible. Design state transitions and audit so accidental retirement can be reversed in grace. Changing retention/backup deletion policy after data is purged cannot be undone; legal hold needs snapshot/export policy. Tenant `deleting/deleted` enum/purgeAfter fields already exist, reducing schema migration risk; test migration/rollback.
 
-**Recommendation and justification:** [Recommendation] **Option A — implement audited soft retirement: explicit platform confirmation/authorization/MFA + reason, immediate access/session revocation, `deleting` state with a configurable grace period (proposed 30 days, subject to D-06/legal), reactivation before purge, then policy-based purge of tenant data and object storage with backup retention per D-10; no unrestricted physical delete endpoint.** This satisfies PRD §3/§17 and criterion 17 safely, uses existing `TenantStatus`/`purgeAfter`, and gives a recovery window. If the Product Owner chooses C, record the criterion 17/PRD §17 gap; B/D are not recommended for public launch.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — implement audited soft retirement: explicit platform confirmation/authorization/MFA + reason, immediate access/session revocation, `deleting` state with a configurable grace period (proposed 30 days, subject to D-06/legal), reactivation before purge, then policy-based purge of tenant data and object storage with backup retention per D-10; no unrestricted physical delete endpoint.** This satisfies PRD §3/§17 and criterion 17 safely, uses existing `TenantStatus`/`purgeAfter`, and gives a recovery window. If the Product Owner chooses C, record the criterion 17/PRD §17 gap; B/D are not recommended for public launch.
 
-**Explicit Product Owner approval required:** Approve retirement states/flow, confirmation/authorization/MFA/reason requirements, grace/retention period, purge scope (tenant DB, objects, secrets, backups), reactivation rules, data/audit retention exceptions, legal hold/DSAR interplay, and purge job ownership/alerts; approve D-06/D-16 linkage.
+**Historical approval question (resolved by Product Owner decision above):** Approve retirement states/flow, confirmation/authorization/MFA/reason requirements, grace/retention period, purge scope (tenant DB, objects, secrets, backups), reactivation rules, data/audit retention exceptions, legal hold/DSAR interplay, and purge job ownership/alerts; approve D-06/D-16 linkage.
 
 ## D-16 — CRM operational export versus privacy data-subject export
+
+**Decision status:** **APPROVED — Product Owner decision recorded 2026-12-26 (Option A).**
+
+- **Product Owner-approved decision:** Shared export engine ('CustomerExportService') with separate CRM and privacy-export policies. Keep purposes, authorization, identity verification, data scope, audit and retention distinct. Support access must not provide export capability. Specific data classes/columns and legal retention remain subject to detailed specification and legal review.
+- **Implementation constraints:** Use one shared CustomerExportService with separate CRM and privacy policy/controller/authorization layers; CRM operational export requires CRM permission/purpose; privacy export requires request/identity/legal-basis workflow; audit actor/purpose/columns/rows; ephemeral retention; tenant isolation; support has no export; detailed data classes require approval.
+- **Unresolved operational details:** Exact data classes/columns; whether photos/notes/audit/custom fields are included; identity-verification method; legal basis/request workflow; export format and retention; audit-retention period; detailed specification and legal review.
+- **Legal/compliance dependencies:** Privacy/data-subject access, consent, retention, cross-border and DPA obligations; legal review required before implementation and real-data use.
+- **Explicitly unauthorized actions:** No support export, duplicate exporter, CRM authorization for privacy export, export of photos/notes/internal audit without approval, or live export before detailed specification/legal approval is authorized.
+- **Decision history:** the options, analysis and historical recommendation below are preserved from the pre-decision packet; the historical recommendation and approval question are superseded by this approved decision and are not pending.
+
 
 **Priority:** P0  
 **Decision statement:** Define two distinct export policies — operational CRM export for business use and privacy data-subject/legal export — and authorize one shared export engine with separate policy/authorization layers.
@@ -580,70 +746,53 @@
 
 **Reversibility and migration cost:** Export format/schema changes can be versioned; adding columns/data classes is incremental. A shared engine's policy split is maintainable; later policy changes require code/migrations, not data migration. If C/D chosen, adding the missing policy later may be easy at code level but delayed compliance/business value; avoid writing separate ad-hoc exporters now. Export artifacts are ephemeral; retention policy changes require lifecycle updates.
 
-**Recommendation and justification:** [Recommendation] **Option A — authorize one shared `CustomerExportService` with two policy layers: CRM operational export (W1-2; owner/manager business purpose; approved CRM columns; short-lived private artifact; audit) and privacy data-subject/legal export (W2-3; identity-verified request/legal basis; broader owner/legal-approved data classes; separate route/permission/audit/retention).** Do not create duplicate exporters and do not allow support/export access. Default proposed CRM columns: customer profile/contact, custom fields, status, tags/categories, notes only if D-16 approves, no photos/audit/security; privacy export includes approved profile/session/appointment/payment/custom data and photo metadata/signed download subject to D-06/D-16; exclude internal audit/security/support secrets. Exact data classes require Product Owner/legal approval.
+**Historical recommendation and justification (superseded by approved decision):** [Recommendation] **Option A — authorize one shared `CustomerExportService` with two policy layers: CRM operational export (W1-2; owner/manager business purpose; approved CRM columns; short-lived private artifact; audit) and privacy data-subject/legal export (W2-3; identity-verified request/legal basis; broader owner/legal-approved data classes; separate route/permission/audit/retention).** Do not create duplicate exporters and do not allow support/export access. Default proposed CRM columns: customer profile/contact, custom fields, status, tags/categories, notes only if D-16 approves, no photos/audit/security; privacy export includes approved profile/session/appointment/payment/custom data and photo metadata/signed download subject to D-06/D-16; exclude internal audit/security/support secrets. Exact data classes require Product Owner/legal approval.
 
-**Explicit Product Owner approval required:** Approve D-16 policy: CRM export columns/data classes/roles, privacy export scope (photos/notes/audit/custom fields), identity-verification method and legal basis, audit fields/retention, output format/expiry, whether support can ever assist (no export), deletion interaction with D-06/D-15, and the shared-engine architecture. Legal counsel sign-off required for privacy export scope/retention.
+**Historical approval question (resolved by Product Owner decision above):** Approve D-16 policy: CRM export columns/data classes/roles, privacy export scope (photos/notes/audit/custom fields), identity-verification method and legal basis, audit fields/retention, output format/expiry, whether support can ever assist (no export), deletion interaction with D-06/D-15, and the shared-engine architecture. Legal counsel sign-off required for privacy export scope/retention.
 
 ---
 
-## 4. Cross-decision consistency and contradictions
+## 4. Cross-decision consistency and resolved contradictions
 
-| Issue / contradiction | Evidence | Resolution required |
+| Prior issue | Resolution under approved decisions | Remaining open detail |
 |---|---|---|
-| SMS provider documentation is stale versus approved plan | `docs/architecture/architecture-decisions.md` open decisions says “SMS provider — commercial contract pending”; `docs/architecture/system-architecture.md` §9 lists Kavenegar/SMS.ir/Ghasedak and says provider selection is open; approved plan Rev2 D-04 says **Melipayamak is final**. | Product Owner confirms Melipayamak remains final; architecture docs should be updated in a documentation-only change later (not this task). D-04 is account/sender/credit/limits/delivery reconciliation only; no provider-selection work. |
-| Registration channel conflict | PRD §4 says email and/or phone; `testing-strategy.md` §7.1 journey 1 says verify phone; current code/tests use email verification (`email_verify`, `verify-email`). | D-14 explicit product-owner decision; preserve current contract/tests until approved; update testing strategy and implementation/test plan only after. |
-| PWA scope conflict | PRD header/§22 says PWA; PRD §25 lists Advanced PWA in Phase 3; testing §7.1 journey 12 tests install prompt/offline shell; current web has no manifest/service worker. | D-08 explicit choice; if A/responsive-only, product-owner must approve PRD/testing deviation; if B/basic PWA, W1-7/W4-2 include install/offline shell; advanced PWA excluded. |
-| Support gateway accepted architecturally but absent in implementation | ADR-014 accepted and platform support permissions/settings exist; `platform.module.ts` has no support gateway/controller; no `support_access_grants` model found. | D-09 explicit launch posture: minimum gateway (W2-5) or no-support-content waiver; do not claim support management implemented. |
-| Subscription claims are not substantiated by current source | `prd-compliance.md` says “plans seeded”; current control schema has no `Plan`/`Subscription`/`Invoice` model and no billing module found. | D-05/D-07 separate pilot vs paid launch; implementation plan must not assume existing subscription backend. Verify in any future code review; document correction later. |
-| Hosting/ADR and production infra differ | ADR-007 Proposed; infrastructure.md proposes production topology/RPO/RTO; current compose is dev-only with S3Mock/mock SMS; Nginx `/api/` prefix stripping does not match `/api/v1`. | D-01/D-02/D-10 decisions; W3-1/W3-2 must correct routing and deploy production config; docs are design intent, not implementation. |
-| Expense/payment receipt scope is ambiguous | Expense model/API has receiptKey and fields; expense UI is ComingSoon; Payment has no dedicated receipt-number/tax invoice model; PRD §14 lists receipts and debts. | D-13 explicitly chooses minimal operational receipt vs formal tax invoice; W1-8 P1; D-07 if gateway/tax. |
-| Report definitions are documented but PRD §16 set is incomplete | `api-design.md` §11 defines existing appointment/customer/employee/service metrics; API design says no `upcoming`; no SMS statistics read model; customer returning exists but no named cohort retention metric. | D-11 approves Repeat Customer Rate vs cohort Customer Retention Rate, missing metric definitions/windows; exact seeded tests; criterion 16 remains partial until implemented. |
-| Appointment waiting-list deferral vs PRD §9/§26 criterion 10 | PRD §9 explicitly lists waiting lists; testing-strategy §15.1 maps `appointments/waitlist.spec.ts`; no waitlist implementation found; plan W1-6 baseline defers it pending D-12. | D-12 explicit decision: include waiting list for full criterion 10, or record criterion 10 PARTIAL and a written PRD/acceptance/20-20-gate exception; never mark the whole criterion complete while waitlist is deferred. |
-| Deletion/retention model vs implementation gap | TenantStatus includes deleting/deleted and purgeAfter, but no delete/purge endpoint/service found; ConsentRecord exists, no privacy delete/retention job found. | D-15/D-06 approve policy; W1-5/W2-3 implementation; do not mark lifecycle/retention complete based on schema alone. |
-| CRM export vs privacy export overlap | PRD §6 export and PRD §20 data export; only import implemented; plan W1-2/W2-3 could duplicate. | D-16 shared engine/two policies; owner/legal decision; no duplicate exporter. |
-| Support/guest access and export restrictions | ADR-014 says no export; testing strategy lists `support/no-export.spec.ts`; no support gateway implementation. | D-09/B must include no-export and masked views; D-16 must not add support route; security gate maps ADR-014 tests. |
+| SMS provider documentation stale; architecture docs list alternatives | **D-04 Option A:** Melipayamak is final and must not be reopened; transactional-only. | Account/contract, sender line, credit/pricing, dispatch/cost limits and delivery reconciliation. |
+| Registration channel conflict (PRD email/phone; testing-strategy phone; current email contract) | **D-14 Option A:** email-only verification and password recovery; phone optional contact; preserve existing email auth contracts/tests; no phone OTP. | D-03 provider/domain/templates; testing-strategy reconciliation; recovery security/config. |
+| PWA boundary conflict | **D-08 Option B:** responsive + basic installable PWA/static read-only offline shell; no offline writes/sync/push; no authenticated tenant caching; advanced PWA Phase 3. | Offline shell content, icons/brand assets (D-02), browser matrix, cache/update and measurement details. |
+| Support gateway accepted but absent in implementation | **D-09 Option B:** minimum ADR-014 gateway, default-deny, explicit request/grant/approval, masked bounded read-only, time-limited/audited; no export/mutations/impersonation/direct DB. | Grant roles/approvers, masking/session bounds, network/ticket workflow, audit retention. |
+| Subscription claims unsubstantiated | **D-05 Option A / D-07 Option A:** controlled free pilot; no paid subscriptions/online subscription payments/gateway; recorded manual payments; future extensibility. | Pilot tenant/resource limits and invitation/approval process. |
+| Hosting/ADR and production infrastructure differ | **D-01 Option A:** Iran preferred conditionally, foreign acceptable if criteria cannot be met; not irrevocable/deployment authorization. **D-02 Option C:** brand first, domain/DNS after checks; no purchase/DNS. | Vendor/region qualification, ADR-007, legal/residency, network/security/cost/scalability/vendor/exit evidence. |
+| Receipt/expense/tax scope ambiguous | **D-13 Option A:** operational income/expense records, optional receipt/invoice image, basic reports/simple export; no claim of legal tax invoices/official fiscal docs. **D-07** no gateway. | Field/category/report/export details, attachment retention and legal/tax review. |
+| Report metrics incomplete/ambiguous | **D-11 Option A:** approved 7-item MVP dashboard; returning customer rate not mislabeled as cohort retention; advanced cohort analytics outside MVP. | Exact formulas/windows; whether PRD §16 SMS statistics are included (not in approved list); remaining metric details. |
+| Waitlist deferral vs PRD §9/criterion 10 | **D-12 Option A:** waiting list included in MVP per PRD §9 with service/time-window registration, salon management, conversion, conflict/duplicate prevention and concurrency tests; no silent deferral. | Waiting-list states/priority/expiry/notifications and test details; estimate impact. |
+| Deletion/retention model vs implementation | **D-15 Option B / D-06 Option B:** staged suspend, export/recovery grace, post-grace delete/anonymize per legal retention, audit, backup expiry; no destructive purge; D-06 structured retention/consent/dry-run/legal hold. | Exact grace/retention schedule, financial-record retention, purge validation and legal sign-off. |
+| CRM/privacy export overlap | **D-16 Option A:** one shared `CustomerExportService` with separate CRM and privacy policies; distinct purpose/auth/identity/data/audit/retention; support no export. | Exact data classes/columns, identity verification, legal basis and retention. |
 
-### 4.1 Missing information (must be supplied, not invented)
+### 4.1 Open details that must not be invented
 
-- Actual brand/domain, DNS provider/ownership, TLS account and public URLs (D-02).
-- Hosting provider contract/region, budget, legal data-residency advice and tax/backup-retention requirements (D-01/D-06/D-10).
-- Email vendor/contract/sender address and domain authentication records (D-03).
-- Melipayamak account readiness, sender line(s), pricing/credit limits, dispatch caps and delivery endpoint (D-04).
-- Commercial model/tier limits/Q8 free-tier customer limit and tax treatment (D-05/D-07/D-13).
-- Privacy/consent wording, retention durations, deletion/anonymization policy, legal hold and DPA terms (D-06/D-15/D-16).
-- Exact metric formulas/windows and whether basic dashboard subset is acceptable (D-11).
-- Appointment launch subset (month/breaks/holidays/recurrence/waitlist) (D-12).
-- D-08 choice and D-14 channel choice; no default is assumed.
+- Brand identity, final domain, registrar/DNS/TLS ownership and public URLs (D-02).
+- Hosting vendor/region, legal/residency advice, technical qualification, cost/budget and exit/migration evidence (D-01); ADR-007 outcome.
+- Email provider/account/sender domain, DNS authentication, cost/quotas, DPA and staging mailbox (D-03).
+- Melipayamak account readiness, sender line(s), credit/pricing, dispatch/cost limits, delivery reconciliation and test process (D-04).
+- Pilot tenant/resource limits and invitation/administrator-approval process (D-05).
+- Privacy/consent wording, retention per data class, deletion/anonymization schedule, legal hold, backup-copy handling and DPA (D-06/D-15/D-16).
+- Exact dashboard metric formulas/windows and any SMS-statistics scope clarification (D-11).
+- Waiting-list states/priority/expiry/notification details and tests (D-12).
+- Email provider/template/recovery configuration details (D-14/D-03).
+- Exact export data classes/columns, identity verification and legal retention (D-16).
+- Backup/PITR retention, monitoring/alerting stack, named incident owner and measured restore-drill evidence (D-10).
 
-## 5. Wave 0 technical preparation that can proceed without waiting for answers
+## 5. Wave 0 exit and Wave 1 gating
 
-These are planning-only recommendations for future implementation; they do not authorize code changes now.
+- **Decisions:** D-01–D-16 are approved by the Product Owner. No decision is awaiting approval as a Wave 1 entry condition for the approved scope.
+- **Implementable after separate implementation authorization:** W1-1 custom fields, W1-3 services, W1-4 dashboard metrics, W1-6 appointment scope including waiting list, W1-7 responsive/basic PWA, W1-8 operational financial/receipt UI (P1), and the shared export-engine foundation for W1-2/W2-3. W1-5 create/suspend/reactivate and audited lifecycle UI/API can start, but final retirement/deletion behavior is subject to legal retention/grace policy.
+- **Blocked/limited by unresolved details:** W1-2 final CRM export columns/policy and W2-3 privacy export require D-16 detailed data-class/legal specification; W1-5 final delete/retire requires D-15 legal retention; W2-1 depends on D-03 provider/domain; W2-2 depends on Melipayamak account/sender/limits; W3 depends on D-01/D-02/D-10 hosting/domain/drill evidence.
+- **Wave 0 gate status:** decision closure is complete; **W0-3 verification/CI gate (backup tests and M18 platform integration in CI) is not evidenced as complete in current main CI** (six existing jobs; no backup/M18 job). W0-3 remains an open Wave 0 governance task; do not claim full Wave 0 exit until it is evidenced or explicitly waived.
+- **No implementation is authorized by this packet.** A separate explicit implementation authorization is required; real provider activation, production deployment, destructive deletion and public launch remain unauthorized.
 
-- **Can proceed without Product Owner decision:** W0-1 baseline/protected-state verification; W0-3 verification baseline design/CI gates for backup/M18; provider-independent tests/contracts for existing mail configuration failure semantics; Melipayamak adapter contract tests against fakes (without enabling live dispatch or reopening provider selection); W1-1 custom-fields UI on existing APIs; W1-3 service UI except production asset storage; W1-5 create/suspend/reactivate UI/API portions that do not depend on D-15 delete; existing conflict/status appointment regressions; W4 acceptance-test harness/scaffolding; documentation cleanup proposals.
-- **Must wait for decision:** D-08 before PWA/manifest/offline implementation/acceptance; D-11 before final report metric definitions/tests; D-12 before month/breaks/holidays/recurrence/waitlist scope; D-14 before changing verification/recovery channel or existing auth tests; D-15 before delete/retire implementation; D-16 before export policy/data classes; D-06 before real customer data/privacy deletion; D-09 before support gateway scope/implementation; D-01/D-02/D-03/D-10 before production hosting/domain/email/SLA; D-04 before live Melipayamak activation; D-05/D-07 before paid billing/gateway; D-13 before formal receipt/tax fields.
-- **Do not perform:** any Product Owner-selected configuration change, provider activation, customer data deletion/purge, production deployment, marketing SMS, or changes to existing auth contracts/tests from this packet.
+## 6. Approval record and remaining sign-offs
 
-## 6. Approval checklist
+**Approved:** D-01–D-16 (Product Owner consolidation; recorded here). **No longer pending:** decision selection for D-01–D-16.  
+**Still requiring separate approval or evidence:** implementation authorization; W0-3 CI gate; legal/privacy/retention sign-off; hosting/vendor/ADR-007 qualification; D-03/D-04 accounts and sender/limits; D-15 grace/retention; D-16 data classes/identity/retention; D-10 restore-drill evidence; brand/domain and D-02 checks. These are not approved by appearing in this packet.
 
-The Product Owner should record one explicit decision per row, with owner/date and any conditions. **Unchecked items are unresolved, not defaults.**
-
-| Decision | Recommended option (for discussion) | Approval required |
-|---|---|---|
-| D-01 | Iranian managed cloud + S3-compatible, Compose/Nginx v1 | Hosting/residency/legal/budget/ADR-007 |
-| D-02 | One brand domain + staging subdomain; no per-tenant domains | Brand/domain/DNS/TLS/owner |
-| D-03 | Managed HTTP transactional email (if D-14 uses email) | Vendor/sender/DNS/DPA/limits |
-| D-04 | Melipayamak transactional-only controlled pilot (provider fixed) | Account/sender/credit/limits/callback; marketing off |
-| D-05 | Invite-only free/controlled pilot; defer billing code | Model/tiers/free limits/pilot terms |
-| D-06 | Staged structured privacy/consent/retention/deletion policy | Legal policy/durations/grace/backup handling |
-| D-07 | No gateway in MVP free/controlled pilot; defer paid | Free vs paid launch, gateway/tax if paid |
-| D-08 | Basic PWA (installable + static offline shell); advanced Phase 3 | Explicit A/B/C/D choice; PRD/test deviation if A |
-| D-09 | Minimum ADR-014 read-only gateway; no impersonation/export | Scope/launch posture/grant limits/audit |
-| D-10 | 99.5% pilot SLA, RPO/RTO per infrastructure target, named on-call | SLA/RPO/RTO/backup/on-call/budget |
-| D-11 | Repeat Customer Rate label; separate cohort retention only if approved; preserve existing definitions | Formulas/Repeat vs cohort/windows/metric waivers |
-| D-12 | Full PRD §9 including waiting list (Option A) | Exact mandatory set; if waitlist deferred, written criterion 10 partial/PRD/20-20 exception |
-| D-13 | Minimal operational receipts/expenses; no tax invoice unless legally required | Fields/receipt/debt/tax requirement |
-| D-14 | Email-only for MVP; phone optional contact; update testing strategy | Explicit channel/recovery and contract-change approval |
-| D-15 | Audited soft retirement with grace then policy purge | States/grace/retention/backups/purge ownership |
-| D-16 | Shared export engine; separate CRM/privacy policies | Data classes/identity/audit/retention/legal |
-
-**End of decision packet.** This document records unresolved decisions for Product Owner approval and does not authorize implementation.
+**End of decision packet.** The packet records approved decisions and their open implementation/legal details; it does not authorize product implementation.
