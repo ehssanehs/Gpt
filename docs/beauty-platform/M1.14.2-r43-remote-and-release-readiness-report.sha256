@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-r43-remote-and-release-readiness-report.md
+bytes: 9704
+sha256_local_report: 11ad776ad86a52c54b63b4bd783f93c705a27a50cd38a82f12677b83c5c9ae4b
+sha1_github_blob: df1aabcec1ee7321466b1337f84cb7fe4b4a0fdb
+sha256_raw_report: 11ad776ad86a52c54b63b4bd783f93c705a27a50cd38a82f12677b83c5c9ae4b
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
