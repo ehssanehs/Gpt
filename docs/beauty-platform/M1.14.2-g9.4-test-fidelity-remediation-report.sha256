@@ -1,0 +1,7 @@
+report: docs/beauty-platform/M1.14.2-g9.4-test-fidelity-remediation-report.md
+bytes: 10241
+sha256_local_report: d9fbe01448e6d2e64db5bc39e952bb9a9e05f7a857f8620618c0d855430986b3
+sha1_github_blob: 289570ec12324e735ed0d1b22da67b59ed7020a2
+sha256_raw_report: d9fbe01448e6d2e64db5bc39e952bb9a9e05f7a857f8620618c0d855430986b3
+local_equals_github_blob_content: verified_after_publication
+local_equals_raw_content: verified_after_publication
