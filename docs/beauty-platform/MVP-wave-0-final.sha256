@@ -19,3 +19,7 @@ documents:
     bytes: 32365
     sha256: edda7c34e2ca59e45bbff6f5a6677a751a7fa458bfe6f2a4c69273c3ce31686f
     github_blob_sha1: 98350c25eaa514a8d88b261d94a4faf6033f1493
+  - path: docs/beauty-platform/MVP-wave-0-final-readiness-remediation-report.md
+    bytes: 7996
+    sha256: 513b756acf1b1b4edd6cdf1830341365b8bcd6a43bf2d5ebf26352e83eebcff2
+    github_blob_sha1: b43f525413983b2aa6bb9e7dc4907239cc58a5c3
