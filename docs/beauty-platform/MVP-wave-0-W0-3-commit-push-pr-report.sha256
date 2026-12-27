@@ -7,3 +7,11 @@ documents:
     bytes: 6957
     sha256: fd7a0c24b0648ce3cc194a89cdb56d47363c9bface46e4f0fbd3c97ab2d785b4
     github_blob_sha1: 24687b2bf8d6d557bd47758372a3c5a549f3dccc
+verification:
+  publication_commit: 5484fa1283321b7e569cefd4e85bcc382f1b66fc
+  final_report_manifest_commit: 918a398f113c1bff0d107bc62e5ee27ea7e0f32e
+  verified_at_utc: 2026-12-27T01:39:22Z
+  local_equals_github_committed_content: true
+  local_equals_github_raw_at_publication_commit: true
+  github_blob_sha1_matches_manifest: true
+  manifest_self_hash: not embedded (self-reference); manifest bytes verified separately via commit-pinned raw content
