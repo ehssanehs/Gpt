@@ -7,7 +7,7 @@
 **Planning repository:** `ehssanehs/Gpt`, `docs/beauty-platform/`.  
 **Gpt `main` at audit start:** `43d8fb73453a31c5f9f06709c8075f35c59aaff3` (GitHub API).  
 **Authorized scope:** Revision 4 W0-3 only — wire existing backup tests into CI; wire `M18_INTEGRATION=1` platform integration suite with disposable services; document test discovery/changed-path mapping; preserve all six existing CI jobs; preserve manual-only `workflow_dispatch` policy.  
-**Publication commit reference:** `AUDIT_PUBLICATION_COMMIT_PENDING` (recorded by the publication commit; final report/manifest update in the immediately subsequent commit).  
+**Publication commit reference:** `b88b7b2964d7e67a743a893df21eabd906aa529f` (recorded by the publication commit; final report/manifest update in the immediately subsequent commit).  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-independent-diff-audit-report.sha256`.  
 **Boundary:** read-only product audit; no product file was edited, no product commit/push/PR/merge/tag/branch change was made, no GitHub Actions were triggered or rerun, no Group 4 file or primary fixture credential was accessed, and no Wave 1, formal M1 entry, deployment, provider activation, destructive deletion or launch was started.
 

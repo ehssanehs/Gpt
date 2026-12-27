@@ -1,0 +1,9 @@
+manifest: docs/beauty-platform/MVP-wave-0-W0-3-independent-diff-audit-report.sha256
+scope: W0-3 independent diff audit report
+note: manifest does not self-reference its own hash; publication bytes are checked after commit
+verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
+documents:
+  - path: docs/beauty-platform/MVP-wave-0-W0-3-independent-diff-audit-report.md
+    bytes: 18062
+    sha256: 246feed7af52a5502d6130e61eb85e81c64efdd7ee6c518cede022a5023e24df
+    github_blob_sha1: 38777e3ced7d4ed470a4a3eed56dde1301f3650a
