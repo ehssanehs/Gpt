@@ -1,20 +1,20 @@
 # Beauty Platform — MVP Completion Execution Plan
 
-**Plan date (UTC):** `2026-12-26T21:32:04Z`  
-**Revision:** 4 — F-01/F-02 final-readiness remediation and final consistency reconciliation (D-13 mandatory P0; customer-debt management excluded; limited independent work vs formal M1 entry); documentation-only; revisions 1–3 remain in history.  
+**Plan date (UTC):** `2026-12-27T16:26:47Z`  
+**Revision:** 5 — Wave 0 closure and Wave 1 entry-gate reconciliation (W0-3 merged/evidenced; Wave 0 closed; formal Wave 1 entry still requires separate implementation authorization); documentation-only; revisions 1–4 remain in history.  
 **Planning status:** planning-only; all 16 decisions are approved, but **no implementation is authorized by this document**.  
-**Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (PR #74 merge; tree `afdf07984a62bedfcdec813225a339479c3de454`)  
-**Baseline verification:** GitHub API read-only check; local analytical tree `/root/beauty-platform-m1.14.2-integration` at `d7b5ef69dff916f55735ac488cebbe12c307d1c5` has the same tree; worktree state remains `2 M` plus `?? apps/api/src/auth/fixture-recovery/` (the five Group 4 protected paths), with **no product edits made by this plan**.  
-**Existing CI evidence:** GitHub Actions run `51948729140` on `e208cfc4…` completed `SUCCESS`, all six jobs passing (Build/Lint/Unit, M1.2, M1.3, M1.4/M1.5/M1.7 tenant integration, 289-assertion PostgreSQL harness, browser auth E2E).  
-**Mandatory inputs read:** `docs/beauty-platform/MVP-acceptance-and-production-launch-readiness-assessment.md` (ehssanehs/Gpt), `docs/product/prd-v1.0.md` §25–§26, `docs/architecture/prd-compliance.md`, `docs/architecture/testing-strategy.md` §15, current main source/tests, `M1.14.2` final consolidation/integration reports and merged PR history through PR #74. Historical implementation-plan statuses were not carried forward as current status.
+**Verified product baseline:** `ehssanehs/beauty-platform` `main` = `d539f815eef52b14611e6145c09aa747aa88005d` (PR #75 merge; tree `ec719e11777bb726a9f0a8204574a5592dcc2f53`)  
+**Baseline verification:** GitHub API read-only check confirmed PR #75 `MERGED` at `2026-12-27T11:50:39Z`, merge commit `d539f815eef52b14611e6145c09aa747aa88005d`, parents `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` and `c714bc8e493fef0d1248837c0130d7f303eeee6d`, main tree `ec719e11777bb726a9f0a8204574a5592dcc2f53`; worktree protection state was preserved and **no product edits were made by this plan**.  
+**Current CI evidence:** GitHub Actions run `52067333726` on W0-3 commit `c714bc8e493fef0d1248837c0130d7f303eeee6d` completed `SUCCESS`, all eight jobs passing (six pre-existing jobs plus `backup-tests` and `m18-platform-integration`); the merge on `main` is `d539f815eef52b14611e6145c09aa747aa88005d`. Prior run `51948729140` on `e208cfc4…` remains historical baseline evidence.  
+**Mandatory inputs read:** `docs/beauty-platform/MVP-acceptance-and-production-launch-readiness-assessment.md` (ehssanehs/Gpt), `docs/product/prd-v1.0.md` §25–§26, `docs/architecture/prd-compliance.md`, `docs/architecture/testing-strategy.md` §15, current main source/tests, `M1.14.2` final consolidation/integration reports, merged PR history through PR #75, and W0-3 verification/remediation/remediated-CI evidence reports. Historical implementation-plan statuses were not carried forward as current status.
 
 > **Planning boundary:** This document specifies work and acceptance gates. It does not modify product source, create branches/commits/PRs, dispatch CI, merge, or touch credentials. Group 4 fixture-recovery tooling is explicitly outside production scope and must remain untouched.
 
 ## 0. Executive decision
 
-**Verdict: decisions are closed, but the product is not ready for public launch; this plan closes the remaining MVP gaps before launch.** All 16 Wave 0 Product Owner decisions (D-01–D-16) are **APPROVED** and recorded in `MVP-wave-0-product-owner-decision-packet.md` and `MVP-wave-0-decision-summary.md`. Approval is not implementation authorization. The verified baseline has a strong multi-tenant backend and green existing CI, but the independent assessment records **10 VERIFIED / 9 PARTIALLY VERIFIED / 1 NOT VERIFIED** PRD §26 criteria, plus production-operational gaps (real email/SMS, privacy, hosting/TLS/storage, monitoring, backup drill, mobile/Lighthouse, security validation). Decisions do not change those current implementation statuses.
+**Verdict: Wave 0 preparation/closure is complete — W0-1 baseline preparation and W0-2 Product Owner decisions are accepted/approved, and W0-3 verification-gate work is merged and hosted-verified — but the product is not ready for public launch; this plan closes the remaining MVP gaps before launch.** All 16 Wave 0 Product Owner decisions (D-01–D-16) are **APPROVED** and recorded in `MVP-wave-0-product-owner-decision-packet.md` and `MVP-wave-0-decision-summary.md`. Approval is not implementation authorization. The verified baseline has a strong multi-tenant backend and green existing CI, but the independent assessment records **10 VERIFIED / 9 PARTIALLY VERIFIED / 1 NOT VERIFIED** PRD §26 criteria, plus production-operational gaps (real email/SMS, privacy, hosting/TLS/storage, monitoring, backup drill, mobile/Lighthouse, security validation). Decisions do not change those current implementation statuses.
 
-The plan uses five waves. **[Baseline estimate] 131.5 engineering-days** (range 115–147) excludes the approved scope increment from D-12 waiting list (estimated **+3–4 days**) and D-08 basic-PWA increment beyond responsive web (estimated **+1–2 days**), producing an **[Assumption] post-decision planning range of 135.5–137.5 engineering-days pending re-estimation**. D-14 is email-only (no phone/OTP contingent); D-05/D-07 remain a controlled free pilot with no gateway. The critical path runs through W0-3/CI verification, hosting/domain/provider operational readiness, production infrastructure, real email/SMS enablement and final acceptance; product UI work can run in parallel. No calendar dates are asserted because team capacity is not defined and these are planning assumptions.
+The plan uses five waves. **[Baseline estimate] 131.5 engineering-days** (range 115–147) excludes the approved scope increment from D-12 waiting list (estimated **+3–4 days**) and D-08 basic-PWA increment beyond responsive web (estimated **+1–2 days**), producing an **[Assumption] post-decision planning range of 135.5–137.5 engineering-days pending re-estimation**. D-14 is email-only (no phone/OTP contingent); D-05/D-07 remain a controlled free pilot with no gateway. The W0-3 CI gate is now closed; the remaining critical path runs through hosting/domain/provider operational readiness, production infrastructure, real email/SMS enablement and final acceptance; product UI work can run in parallel. No calendar dates are asserted because team capacity is not defined and these are planning assumptions.
 
 ### Wave summary
 
@@ -75,8 +75,8 @@ Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial
 ### 4. Tenant isolation tests pass — VERIFIED — P0 (release regression)
 - **Source/tests:** `apps/api/src/tenant/business/isolation.integration.spec.ts` (cross-tenant matrix); M1.3 isolation suites; `tests/architecture/postgresql-privileges/` 289-assertion harness; CI run `51948729140` success.
 - **Surface:** BE yes; FE n/a; INT yes; E2E not tenant-permission-specific; OPS not independently repeated on production.
-- **Actually missing:** no P0 source isolation defect in current evidence; M18 platform integration was not a CI job before W0-3, and staging isolation remains to be run.
-- **Required work:** W0-3 gate, W4-3 final staging/production regression. **Verification:** harness + isolation matrix + M18 at release SHA with disposable services. **Deps:** W3-2.
+- **Actually missing:** no P0 source isolation defect in current evidence; M18 platform integration is now CI-evidenced by W0-3 (run `52067333726`), and staging isolation remains to be run.
+- **Required work:** W4-3 final staging/production regression (W0-3 M18 gate closed: run `52067333726`). **Verification:** harness + isolation matrix + M18 at release SHA with disposable services. **Deps:** W3-2.
 
 ### 5. Users can create customer profiles — VERIFIED — P1
 - **Source/tests:** `apps/api/src/tenant/business/customers.controller.ts`, `customers.service.ts`; web `apps/web/app/(app)/customers/*`, `components/customers/customer-form.tsx`, `customer-profile.tsx`; `customers.integration.spec.ts` (CI M1.4); web component tests.
@@ -141,14 +141,14 @@ Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial
 - **Actually missing:** approved **D-11 Option A** MVP dashboard set (today’s appointments/statuses, completed/cancelled/no-show, recorded revenue for selected period, new customers, returning customers, popular services, operational employee performance) is not fully evidenced; returning-customer metric must not be called cohort retention; PRD §16 SMS statistics is not in the approved Option A list and remains a metric-scope clarification; exact definitions/denominators/date ranges need implementation. **Required work:** W1-4; W2-2 only for any later SMS-statistics scope if approved. **Verification:** seeded exact API + browser assertions, permission financial redaction, timezone/Jalali boundaries. **Deps:** D-11 approved; open formula details.
 
 ### 17. Super Admin can manage Tenants — PARTIALLY VERIFIED — P0
-- **Source/tests:** `apps/api/src/platform/` controllers/auth/audit/health/settings/clusters/tenant admin; `tenant-lifecycle.service.ts` has suspend/reactivate; `tenant-admin.controller.ts` has list/detail/create/provisioning/retry only; `tenant-lifecycle.integration.spec.ts` exists but M18 integration is not in CI before W0-3; `docs/architecture/testing-strategy.md` §15 row 17 expects `cp/tenants.spec.ts` covering **create, suspend, reactivate, delete**.
+- **Source/tests:** `apps/api/src/platform/` controllers/auth/audit/health/settings/clusters/tenant admin; `tenant-lifecycle.service.ts` has suspend/reactivate; `tenant-admin.controller.ts` has list/detail/create/provisioning/retry only; `tenant-lifecycle.integration.spec.ts` exists and M18 integration is in CI via W0-3 (run `52067333726`); `docs/architecture/testing-strategy.md` §15 row 17 expects `cp/tenants.spec.ts` covering **create, suspend, reactivate, delete**.
 - **Surface:** BE partial; FE **none** (no `/cp` UI); INT platform specs exist but not independently current CI; E2E none; OPS no.
-- **Actually missing:** create/provisioning UI, suspend/reactivate HTTP routes, **staged life cycle/retirement flow**, separate Super Admin UI, minimum tenant/user/audit views, CI M18 gate, minimum support gateway. **Approved D-15 Option B** requires suspend without deletion, export/recovery grace, then delete/anonymize only under approved legal retention, audited actions and backup-cycle expiry; exact grace/financial retention/final schedule remains unresolved and **no destructive purge is authorized**. **Approved D-09 Option B** requires minimum ADR-014 gateway default-deny/read-only/no export. **Required work:** W0-3, W1-5, W2-3 retention policy, W2-5. **Verification:** API + browser + M18 CI; testing-strategy row 17 `cp/tenants.spec.ts` create/suspend/reactivate/delete plus safe lifecycle-retirement tests. **Deps:** D-09/D-15 approved; D-06 legal policy; W0-3.
+- **Actually missing:** create/provisioning UI, suspend/reactivate HTTP routes, **staged life cycle/retirement flow**, separate Super Admin UI, minimum tenant/user/audit views, minimum support gateway (CI M18 gate closed by W0-3). **Approved D-15 Option B** requires suspend without deletion, export/recovery grace, then delete/anonymize only under approved legal retention, audited actions and backup-cycle expiry; exact grace/financial retention/final schedule remains unresolved and **no destructive purge is authorized**. **Approved D-09 Option B** requires minimum ADR-014 gateway default-deny/read-only/no export. **Required work:** W1-5, W2-3 retention policy, W2-5. **Verification:** API + browser + M18 CI; testing-strategy row 17 `cp/tenants.spec.ts` create/suspend/reactivate/delete plus safe lifecycle-retirement tests. **Deps:** D-09/D-15 approved; D-06 legal policy.
 
 ### 18. Database backup and restore are tested — PARTIALLY VERIFIED — P0
 - **Source/tests:** `scripts/backup/m19-backup.mjs`, `m19-restore.mjs`, `scripts/backup/lib/*`; 17 files `tests/backup/*.test.mjs`; `docs/implementation/runbooks/m1.9-backup-restore.md` records a prior disposable PG16 drill.
 - **Surface:** BE/tooling yes; FE n/a; INT unit tests not in CI; E2E n/a; OPS **no current scheduled backup/current drill**.
-- **Actually missing:** CI integration of backup tests, scheduled backup/retention/offsite, current staging restore drill, measured RPO/RTO and restoration credentials. **Approved D-10 Option A:** RPO ≤5 minutes and RTO <1 hour are **target objectives, not guarantees or SLA**; a real restore drill with measured data loss/recovery time, backup health monitoring/failure alerts and named incident owner are required before Go-Live; remediate or obtain explicit target revision if hosting cannot meet them. **Required work:** W0-3, W3-3. **Verification:** current staging drill evidence + CI + retention/restore report. **Deps:** D-06/D-10 approved, W3-2.
+- **Actually missing:** scheduled backup/retention/offsite, current staging restore drill, measured RPO/RTO and restoration credentials (CI integration of backup tests is closed by W0-3). **Approved D-10 Option A:** RPO ≤5 minutes and RTO <1 hour are **target objectives, not guarantees or SLA**; a real restore drill with measured data loss/recovery time, backup health monitoring/failure alerts and named incident owner are required before Go-Live; remediate or obtain explicit target revision if hosting cannot meet them. **Required work:** W3-3. **Verification:** current staging drill evidence + CI + retention/restore report. **Deps:** D-06/D-10 approved, W3-2.
 
 ### 19. Mobile usability is verified — NOT VERIFIED — P0
 - **Source/tests:** `apps/web/app/layout.tsx`, `globals.css` responsive rules, `app-shell.tsx` mobile navigation; no manifest/service worker/public icons; Playwright only auth tests, no mobile project, no Lighthouse evidence.
@@ -158,7 +158,7 @@ Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial
 ### 20. Critical security tests pass — PARTIALLY VERIFIED — P0
 - **Source/tests:** CI run `51948729140` six jobs success; `apps/api/src/**/*.spec.ts`; auth/authorization/rate-limit/roles tests; M1.2/M1.3/M1.4 integration; 289-assertion harness; `e2e/tests/auth*.spec.ts` browser auth.
 - **Surface:** BE tests yes; FE auth tests partial; INT yes for current CI; E2E auth only; OPS no.
-- **Actually missing:** no CSP/security headers; no M18 CI gate; no support-access gateway (ADR-014); no ZAP/DAST/penetration test; no external secret manager/KMS; production TLS/secrets not exercised. **Approved D-09 Option B** requires the minimum ADR-014 gateway (default-deny, request/grant/approval, masked bounded read-only, time-limited, audited; no export/mutations/impersonation/direct DB). **Required work:** W0-3, W2-5, W3-2, W4-3. **Verification:** headers on staging, support default-deny/audit tests, DAST baseline/pen test report, final security/isolation regression. **Deps:** D-09 approved, W3.
+- **Actually missing:** no CSP/security headers; no support-access gateway (ADR-014); no ZAP/DAST/penetration test; no external secret manager/KMS; production TLS/secrets not exercised (M18 CI gate closed by W0-3). **Approved D-09 Option B** requires the minimum ADR-014 gateway (default-deny, request/grant/approval, masked bounded read-only, time-limited, audited; no export/mutations/impersonation/direct DB). **Required work:** W2-5, W3-2, W4-3. **Verification:** headers on staging, support default-deny/audit tests, DAST baseline/pen test report, final security/isolation regression. **Deps:** D-09 approved, W3.
 
 
 ---
@@ -167,7 +167,7 @@ Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial
 
 | Wave | Goal | Exit condition |
 |---|---|---|
-| **Wave 0 — Decisions, baseline, gates** | Protect the baseline, close owner decisions, make verification gates real | All D-01–D-16 decisions **approved**; W0-1/W0-2 accepted; W0-3 backup/M18 CI gate evidenced or explicitly waived; remaining operational/legal details do not block the next wave’s approved P0 path |
+| **Wave 0 — Decisions, baseline, gates** | Protect the baseline, close owner decisions, make verification gates real | All D-01–D-16 decisions **approved**; W0-1/W0-2 accepted; W0-3 backup/M18 CI gate evidenced (PR #75; run `52067333726`); remaining operational/legal details do not block the next wave’s approved P0 path |
 | **Wave 1 — Core product UI** | Finish the owner-facing product and critical customer/session/appointment workflows under approved decisions | Custom fields, services, dashboard metrics, Super Admin, appointment scope including waiting list, responsive/basic PWA, **mandatory D-13 financial records/receipts/reports/export (W1-8 P0)**, and agreed P1 CRM/customer-category surfaces accepted with evidence |
 | **Wave 2 — Identity, communication, privacy, security** | Make real onboarding, recovery, SMS and data lifecycle safe | Approved email-only D-14 verification/recovery and Melipayamak transactional SMS verified, consent/dual-export/deletion/retention procedures accepted, minimum support gateway/security controls accepted |
 | **Wave 3 — Production infrastructure** | Make the service deployable and operable with real data | Staging/production environments, TLS/domain/secrets/DB/S3, qualified hosting, measured backup restore drill, monitoring and rollback accepted |
@@ -175,12 +175,12 @@ Baseline priority split: **P0 122.5 days; P1 9.0 days** — W1-8 (D-13 financial
 
 ### 3.1 Sequence rules after decision approval
 
-1. **All 16 decisions are approved, but implementation is separately authorized.** Decision closure removes decision-selection blockers; it does not remove W0-3, legal/operational details, vendor readiness or evidence gates. Limited independent work requires separate explicit Product Owner authorization and is **not formal M1/Wave 1 entry**; formal M1 entry/acceptance remains blocked until W0-3 is evidenced complete or explicitly waived.
+1. **All 16 decisions are approved, but implementation is separately authorized.** Decision closure removes decision-selection blockers; W0-3 is now closed, but legal/operational details, vendor readiness and evidence gates remain. Limited independent work requires separate explicit Product Owner authorization and is **not formal M1/Wave 1 entry**; formal M1 entry/acceptance still requires separate explicit implementation authorization and a clean baseline.
 2. **Start independent Wave 1 UI work after authorization while legal/provider/hosting details mature:** W1-1, W1-3, W1-4, W1-6, W1-7 and W1-8 can proceed on approved decisions; W1-2/W1-5 must keep final export/retirement behavior behind approved policy/specification boundaries.
 3. **Move mobile/PWA implementation into Wave 1 and final Lighthouse acceptance in Wave 4:** approved D-08 is responsive + basic installable PWA/static read-only offline shell; advanced PWA remains Phase 3.
 4. **Treat D-13 financial records/receipts/reports/export as mandatory P0 Wave 1 scope (W1-8), while customer categories/tags remain P1 (W1-9):** approved D-13 requires operational income/expense records, amount/date/category/description, optional receipt/invoice image, basic income/expense/operational-profit reports and simple accounting-review export; no claim of legal tax invoices; customer-debt management is not authorized by D-13 and is outside approved MVP scope.
 5. **Run W2-5 security/support-access in parallel with Wave 1 where possible:** approved D-09 minimum gateway and D-10 objectives still require staging/deployment evidence in Wave 3.
-6. **Wave 3 can start after W0-3 and approved D-01/D-02/D-10 qualification/operational evidence:** operational hosting, domain/DNS/TLS, provider accounts and legals are still unresolved implementation prerequisites.
+6. **Wave 3 can start after W0-3 closure and approved D-01/D-02/D-10 qualification/operational evidence:** operational hosting, domain/DNS/TLS, provider accounts and legals are still unresolved implementation prerequisites.
 7. **Wave 4 is a gate, not a repair wave:** 20/20 acceptance with criterion 10 including waiting list and criterion 19 including basic PWA; only release-blocking fixes found by final acceptance are allowed, with targeted tests and independent review.
 8. **No Phase 2/3 work is inserted into a wave:** online booking, campaigns, retention engine, loyalty, commissions, multi-branch, customer portal, advanced PWA/AI/voice/inventory/product sales remain outside this plan.
 
@@ -191,6 +191,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 ### Wave 0
 
 #### W0-1 — Baseline quarantine, worktree protection and decision log (P0, 0.5 day)
+- **Status:** Complete/accepted as baseline preparation evidence (plan §7.1); protected worktree state preserved; no source diff.
 - **Objective:** Freeze the verified main baseline and preserve all existing protected state before any implementation.
 - **Scope:** Record current main commit/tree and the five Group 4 paths; create future clean workspace only after separate authorization; preserve dirty/untracked files and fixture tooling; no product edits/credential access.
 - **Files/modules:** No product source changes; evidence in reporting repo; future branch from main, not the dirty integration worktree.
@@ -202,17 +203,19 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Risk/rollback:** Accidental staging/clean/stash or using dirty tree as base; no destructive commands; restore only from local state if authorized; never rotate fixture credentials.
 
 #### W0-2 — Product-owner decision packet and architecture/security decision closure (P0, 2 days)
+- **Status:** Complete — all D-01–D-16 Product Owner decisions are APPROVED and recorded; operational/legal details remain unresolved where stated.
 - **Objective:** Close Product Owner decisions that block email/SMS, privacy, hosting, billing and security and record accepted ADR outcomes. **All D-01–D-16 are now APPROVED; this task’s decision-closure part is complete.**
 - **Scope:** Decision packet D-01–D-16; update architecture/decision documentation only; do not implement providers or infrastructure. Remaining architecture records (for example ADR-007 outcome pending hosting qualification) and operational/legal details are tracked separately.
 - **Files/modules:** `docs/architecture/architecture-decisions.md`, `docs/architecture/system-architecture.md`, `docs/security/*`, ADR-007/ADR-014 and decision records in reporting repo.
 - **Prerequisites:** Product-owner/ChatGPT availability; architecture/compliance register.
 - **Approach:** Present options, defaults, cost/lead time and reversibility; separate decisions unblocking W1 (PWA/support-access/tenant-retirement scope) from W2 (verification channel/email/SMS/privacy/export) and W3 (hosting/residency/TLS/secrets); do not block independent UI work on owner decisions; Melipayamak is fixed and is not reopened; record owner/status/expiry.
 - **Tests required:** Documentation consistency check; no contradictory open-question statuses; ADR links resolve.
-- **Acceptance criteria:** Every D-01–D-16 decision is approved and recorded; every remaining operational/legal detail has an owner; no unresolved decision-selection question blocks W1. W0-3 CI gate remains open separately.
+- **Acceptance criteria:** Every D-01–D-16 decision is approved and recorded; every remaining operational/legal detail has an owner; no unresolved decision-selection question blocks W1. W0-3 CI gate is closed by PR #75/run `52067333726`.
 - **Evidence required:** Decision table with owner/status/rationale; updated ADR index.
 - **Risk/rollback:** Decision latency delays W2/W3; proceed with provider-independent interfaces/parallel W1 work; never silently choose a provider.
 
 #### W0-3 — Verification baseline and CI gate closure (P0, 3 days)
+- **Status:** Complete — merged in PR #75 at `d539f815eef52b14611e6145c09aa747aa88005d`; remediated hosted CI run `52067333726` on `c714bc8e...` completed SUCCESS with all eight jobs passing; W0-3 is no longer an open gate.
 - **Objective:** Make verification gates used by this plan real and repeatable without duplicating expensive suites.
 - **Scope:** Add CI path/job for existing backup tests; add `M18_INTEGRATION=1` platform integration gate with disposable services; document changed-path selection; keep all six existing jobs intact.
 - **Files/modules:** `.github/workflows/ci.yml`, `apps/api/vitest.config.ts`, `package.json` scripts, `tests/backup/*` wiring, `docs/architecture/testing-strategy.md` evidence map.
@@ -272,7 +275,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Provide a separate audited platform administration interface covering **create, suspend, reactivate, and staged lifecycle retirement** (criterion 17) under **approved D-15 Option B**, aligned with `docs/architecture/testing-strategy.md` §15 row 17; no destructive purge.
 - **Scope:** Platform admin UI shell + tenant list/detail/provisioning/retry; create/provisioning; suspend without deleting data; reactivate; **staged lifecycle retirement** (confirmation, platform authorization/MFA, reason, audit, export/recovery grace, post-grace delete/anonymize only under approved legal retention, tenant-isolation safeguards) — no destructive purge; audit views; no tenant-content access beyond approved D-09 support gateway. Exact grace/financial-retention/final-deletion schedule remain unresolved legal details.
 - **Files/modules:** New `apps/web/app/(cp)/...` route group/platform components/client; `apps/api/src/platform/tenants/tenant-lifecycle.controller.ts` or routes in `tenant-admin.controller.ts`; `tenant-lifecycle.service.ts`; control-plane retirement/state fields/migration only if required; platform tests/guards (align with `cp/tenants.spec.ts` expectation).
-- **Prerequisites:** W0-3 M18 CI gate (open); existing platform auth/MFA/tenant services; **D-09 approved Option B** minimum support scope; **D-15 approved Option B** staged lifecycle; D-06/D-15 legal retention/grace schedule (unresolved); W2-3 retention interface and legal sign-off before final retirement/purge.
+- **Prerequisites:** W0-3 M18 CI gate closed (run `52067333726`); existing platform auth/MFA/tenant services; **D-09 approved Option B** minimum support scope; **D-15 approved Option B** staged lifecycle; D-06/D-15 legal retention/grace schedule (unresolved); W2-3 retention interface and legal sign-off before final retirement/purge.
 - **Approach:** Separate platform cookie/audience/guard from tenant auth; use existing audit/mutation patterns; require explicit confirmation/reason for create/suspend/reactivate/retire; retirement must disable access first, preserve data per retention policy, record audit evidence, and prevent cross-tenant/data-loss effects; physical purge only via separate retention job after policy/grace; support access default-deny and separated from tenant management.
 - **Tests required:** Platform integration create/provisioning, suspend, reactivate, delete/retire, idempotency, audit, permission/MFA denial, cross-audience rejection; verify suspended tenant returns 404 and retirement preserves data per policy; UI component/browser journeys; tenant-isolation safeguards; testing-strategy §15 row 17 `cp/tenants.spec.ts` create/suspend/reactivate/delete coverage; no unrestricted physical-delete path.
 - **Acceptance criteria:** Criterion 17 verified through API + admin UI across all four lifecycle actions; retirement audited and retention-safe; no cross-audience cookie acceptance; M18 integration passes; owner approves D-15.
@@ -370,7 +373,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Close production security controls absent despite green unit/integration tests.
 - **Scope:** CSP/security headers for web/API; support-access default-deny/audited/read-only gateway minimum approved scope (ADR-014); secret/config validation; ZAP/DAST baseline plan; platform rate-limit/CSRF review; no support raw SQL/credential access.
 - **Files/modules:** `apps/api/src/main.ts` and new API security middleware; `apps/web/next.config.ts`; new `apps/api/src/platform/support/*` module/controllers/migrations if approved; platform auth; security tests and `docs/security/*`; CI security workflow if approved.
-- **Prerequisites:** **D-09 approved Option B** minimum ADR-014 gateway; W2-1 email-only/W2-2 Melipayamak auth surfaces; W3 deployment for header verification; W0-3 CI (open).
+- **Prerequisites:** **D-09 approved Option B** minimum ADR-014 gateway; W2-1 email-only/W2-2 Melipayamak auth surfaces; W3 deployment for header verification; W0-3 closed (run `52067333726`).
 - **Approach:** Security headers with tested CSP/connect/proxy compatibility; expiring/audited/read-only support grants via DB role/templates only; default deny/MFA/platform guard; plan ZAP baseline authenticated scans; no production data in tests.
 - **Tests required:** Header/CSP tests; support no-grant/expiry/read-only/audit/rate-limit/row-cap/tenant-notice tests from testing strategy; platform/tenant isolation; ZAP baseline on staging; existing security suites; no secret in config/log.
 - **Acceptance criteria:** Critical security criteria plus baseline DAST; support access denied by default/audited; headers verified on staging; findings triaged with owner.
@@ -394,7 +397,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Provision/configure real staging/production environments with secure domain/TLS/secrets/DB/private object storage.
 - **Scope:** DNS/domain/TLS; Nginx/API/web/worker; PostgreSQL/PgBouncer/per-tenant roles; Redis; S3-compatible private buckets/lifecycle; environment validation; secret-manager integration; staging first then production.
 - **Files/modules:** `infrastructure/nginx/nginx.conf`, production manifests/env, deployment scripts, `packages/db-control`/`db-tenant` migration config, S3 policy/IAM, `apps/api/src/main.ts`/config validation, runbooks.
-- **Prerequisites:** W3-1; D-01/D-02 approved (actual vendor/domain/account prerequisites still open); D-06 storage lifecycle/legal retention; W0-3 CI (open); W2-5 headers.
+- **Prerequisites:** W3-1; D-01/D-02 approved (actual vendor/domain/account prerequisites still open); D-06 storage lifecycle/legal retention; W0-3 closed (run `52067333726`); W2-5 headers.
 - **Approach:** Parameterized deployments; separate staging/prod projects; enforce TLS/secure cookies/origin; secrets in secret manager; least-privilege DB/object grants; verify migrations from clean/seed snapshot.
 - **Tests required:** Staging deploy smoke; TLS/cookie/header; DB/tenant provisioning/isolation; S3 presign/private read/deny public; secret scan; restart/redeploy persistence; DNS/routes.
 - **Acceptance criteria:** Staging operational; production config reviewed; no hardcoded secrets; domain/TLS/DB/S3/worker verified; runbook ready.
@@ -405,7 +408,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Make criterion 18 current and production-safe: scheduled backup, restore verification and recorded current drill.
 - **Scope:** CI integration for backup tests; scheduled backup job + retention/offsite decision; staging restore drill; restore to dedicated target; evidence manifest; no production overwrite.
 - **Files/modules:** `scripts/backup/*`, `tests/backup/*`, scheduler/deployment job, `.github/workflows/ci.yml` if gate, `docs/implementation/runbooks/m1.9-backup-restore.md`, new drill report.
-- **Prerequisites:** W3-1/W3-2 DB/credentials; **D-10 approved Option A** target RPO ≤5 min/RTO <1 h (not SLA/guarantee) plus backup retention/offsite and named incident owner to confirm; D-06 retention; W0-3 baseline.
+- **Prerequisites:** W3-1/W3-2 DB/credentials; **D-10 approved Option A** target RPO ≤5 min/RTO <1 h (not SLA/guarantee) plus backup retention/offsite and named incident owner to confirm; D-06 retention; W0-3 closed (run `52067333726`).
 - **Approach:** Existing encrypted backup tool; schedule via platform scheduler/job; separate credentials; verify checksums/manifest; restore disposable staging; document RPO/RTO/ownership; retain reports with expiry.
 - **Tests required:** `node --test tests/backup/*.test.mjs` in CI; scheduled backup dry-run; restore control + sample tenant; manifest/hash; access checks; failure alert.
 - **Acceptance criteria:** Current staging drill recorded; automated schedule exists; backup tests in CI; limitations/retention documented; owner approves.
@@ -427,7 +430,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Prove release operations can deploy/migrate/roll back safely without guesswork.
 - **Scope:** Versioned deployment for API/web/worker, tenant migration gate/runner, pre-deploy backup, rollback/forward-fix criteria, smoke checks/release checklist; no unauthorized branch/PR actions.
 - **Files/modules:** Production deploy scripts/manifests, migration/check scripts, `docs/implementation/runbooks/*`, release checklist, staging evidence logs.
-- **Prerequisites:** W3-1/W3-2; W3-3 backup; W3-4 health; W0-3 CI.
+- **Prerequisites:** W3-1/W3-2; W3-3 backup; W3-4 health; W0-3 closed (run `52067333726`).
 - **Approach:** Exact commands/approvals; deploy staging from clean SHA; migrations with backups/schema gate; test image/config rollback and forward-fix for schema; owner/approver/stop conditions.
 - **Tests required:** Staging deploy/rollback dry-run; migration from previous snapshot; post-deploy smoke; failed migration stop; no Group 4/fixture operations.
 - **Acceptance criteria:** Runbook executed in staging; rollback boundaries explicit; no untested irreversible migration path; review accepts.
@@ -440,7 +443,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Produce fresh, traceable acceptance evidence for all 20 PRD §26 criteria and complete business journey.
 - **Scope:** Rerun only changed/required suites; assemble exact evidence with SHA/command/result; add missing browser journeys; seeded flow registration→provisioning→customers/custom fields→sessions/photos→appointment→payment→SMS history→reports→Super Admin; no feature expansion.
 - **Files/modules:** New acceptance report in reporting repo; new `e2e/tests/*` business-journey specs; `docs/architecture/testing-strategy.md` evidence map; test-only fixtures only if authorized.
-- **Prerequisites:** W1–W3 P0 accepted; W0-3 gates; W3 staging; W2 approved D-14 email-only and Melipayamak transactional SMS evidence; D-12 waitlist/W1-6 and D-08 basic-PWA/W1-7 evidence.
+- **Prerequisites:** W1–W3 P0 accepted; W0-3 closed; W3 staging; W2 approved D-14 email-only and Melipayamak transactional SMS evidence; D-12 waitlist/W1-6 and D-08 basic-PWA/W1-7 evidence.
 - **Approach:** Map each criterion to implementation/test/evidence class; run matrix on clean commit; reuse SHA-keyed CI results; verify operational rows (backup/mobile/security) with current artifacts; fail closed on missing evidence.
 - **Tests required:** Full CI on final SHA; unit/integration; browser business flow/auth; 289 harness; current backup drill; mobile/Lighthouse; security/DAST; production smoke.
 - **Acceptance criteria:** 20/20 each have implementation/test/evidence; no PARTIAL/NOT VERIFIED/NOT IMPLEMENTED/BLOCKED except owner-approved deferral; independent review signed; no Group 4.
@@ -451,7 +454,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Prove criterion 19 and critical user workflows at mobile dimensions before public traffic under the approved D-08 scope.
 - **Scope:** Playwright 360px auth/registration/customers/custom fields/services/appointments/sessions/photos/payments/SMS/dashboard; Lighthouse mobile ≥90 with documented exceptions; accessibility smoke; **approved D-08 basic PWA:** install prompt/static offline-shell test per `testing-strategy.md` §7.1 journey 12, logout/reload and no authenticated tenant-data cache; advanced PWA Phase 3/excluded.
 - **Files/modules:** `e2e/playwright.config.ts`, new `e2e/tests/mobile-*.spec.ts`, Lighthouse config/script, `apps/web` fixes found, evidence report.
-- **Prerequisites:** D-08 approved Option B; W1-7, W1-1..W1-6/W1-8/W1-9 applicable; W2-1 email-only D-14 flows/W2-2 Melipayamak flows; W4-1 staging; W0-3.
+- **Prerequisites:** D-08 approved Option B; W1-7, W1-1..W1-6/W1-8/W1-9 applicable; W2-1 email-only D-14 flows/W2-2 Melipayamak flows; W4-1 staging; W0-3 closed.
 - **Approach:** Seeded staging; mobile viewport/device emulation (Chromium + WebKit for approved basic-PWA scope); no secrets/artifacts per redaction policy; critical flows; fix blocking UX within scope; test install/static offline shell/no-auth-cache for approved D-08.
 - **Tests required:** Playwright mobile flows; Lighthouse mobile; accessibility smoke; overflow assertions; authenticated logout/reload; artifact redaction scan; basic-PWA install/static offline-shell/no-authenticated-cache tests (approved D-08).
 - **Acceptance criteria:** Criterion 19 verified; 360px workflows pass; Lighthouse mobile ≥90 or approved documented exceptions; approved D-08 basic-PWA tests pass; no critical mobile blocker; advanced PWA excluded.
@@ -461,7 +464,7 @@ Each task is independently reviewable. Estimates are engineering-days and are no
 - **Objective:** Re-verify non-negotiable security/isolation and basic performance/reliability on release candidate.
 - **Scope:** 289-assertion privilege harness, isolation matrix, auth/cross-tab/rate-limit/recovery/SMS webhook, M18 platform integration, DAST/ZAP baseline, k6 smoke auth/customer/appointment/payment/worker, restore/health checks; not enterprise load program.
 - **Files/modules:** `tests/architecture/postgresql-privileges/*`, `apps/api/src/tenant/business/isolation.integration.spec.ts`, auth/e2e specs, `apps/api/src/platform/**/*.integration.spec.ts`, new `scripts/perf/*`/k6 config, CI/evidence docs.
-- **Prerequisites:** W4-1; W3-2 staging; W2-5 security; W0-3 CI; W3-4 monitoring.
+- **Prerequisites:** W4-1; W3-2 staging; W2-5 security; W0-3 closed; W3-4 monitoring.
 - **Approach:** Run at final SHA; destructive tests disposable; validate no cross-tenant read/write/support default deny; smoke latency/errors against agreed thresholds; report residual risks honestly.
 - **Tests required:** Harness/isolation/M18/auth/cross-tab/recovery/SMS/DAST/k6 smoke/backup spot check; thresholds; no live data/secrets.
 - **Acceptance criteria:** No unresolved critical/high security/isolation finding; harness + M18 green; performance smoke meets owner-approved baseline; report includes residual risks.
@@ -552,7 +555,7 @@ A release candidate is **GO** only when all of the following are true on one fro
 6. Privacy/legal decisions and workflows are approved: **D-06/D-15/D-16 approved at policy level, but exact consent/retention/deletion/export data classes and legal terms must be resolved and legally approved**; consent/opt-out, export/deletion/retention, privacy/terms, retention durations and backup-copy policy; real customer data is not admitted before this gate.
 7. **D-14 approved Option A email-only** verification/password-recovery has been verified with real email delivery outside test-only mocks; **D-04 approved Option A Melipayamak transactional SMS** has been verified with real delivery outside mocks under account/sender/limit controls; production fails closed on missing provider configuration; phone OTP is absent; marketing remains disabled unless separately approved with valid consent.
 8. Group 4 fixture-recovery tooling is absent from the release, the primary fixture credential was not accessed/modified, and no protected worktree file is staged/committed.
-9. ChatGPT independent architecture/quality review and the product owner’s release approval are recorded; all D-01–D-16 decisions are approved; W0-3 CI gate evidence is current; the final acceptance report and SHA-256 manifest are published.
+9. ChatGPT independent architecture/quality review and the product owner’s release approval are recorded; all D-01–D-16 decisions are approved; W0-3 CI gate evidence is current (run `52067333726`); the final acceptance report and SHA-256 manifest are published.
 
 ### 6.2 NO-GO conditions (any one blocks launch)
 
@@ -570,13 +573,13 @@ A release candidate is **GO** only when all of the following are true on one fro
 
 | Milestone | Entry gate | Exit gate / approval |
 |---|---|---|
-| **M0 / Wave 0** | This plan accepted | Baseline/quarantine report, **all 16 decisions approved**, CI gate evidence (W0-3 currently open), ChatGPT review of decisions/architecture |
-| **M1 / Wave 1** | W0-1/W0-2 accepted, W0-3 evidenced/waived; separate implementation authorization; clean baseline | P0 product UI tasks accepted with browser evidence (including D-12 waiting list and D-08 basic PWA); P1 scope/deferrals recorded; source-review/quality review |
+| **M0 / Wave 0** | This plan accepted | Baseline/quarantine report, **all 16 decisions approved**, CI gate evidence (W0-3 evidenced: PR #75; run `52067333726`), ChatGPT review of decisions/architecture |
+| **M1 / Wave 1** | W0-1/W0-2 accepted; W0-3 evidenced (PR #75; run `52067333726`); separate implementation authorization; clean baseline | P0 product UI tasks accepted with browser evidence (including D-12 waiting list and D-08 basic PWA); P1 scope/deferrals recorded; source-review/quality review |
 | **M2 / Wave 2** | W1 P0 complete (or approved parallel interfaces) | Approved D-14 email-only verification/recovery and Melipayamak transactional SMS staging proof, privacy workflows under D-06/D-15/D-16, minimum D-09 support/security gate; independent security/quality review |
 | **M3 / Wave 3** | Approved D-01/D-02/D-10 plus qualified vendor/domain/operational evidence; W2 interfaces | Staging/production readiness report incl. measured backup drill against D-10 objectives, monitoring, rollback; ops/security review |
 | **M4 / Wave 4** | W1–W3 P0 accepted | 20/20 acceptance matrix (criterion 10 waitlist; criterion 19 basic PWA), production smoke, signed GO/NO-GO and independent release approval |
 
-**Entry-gate clarification (F-02):** Formal **M1/Wave 1 entry and milestone acceptance remain blocked** until W0-3 is evidenced complete or explicitly waived by the Product Owner (in addition to separate implementation authorization and a clean baseline). Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied; such limited authorization **does not constitute formal M1/Wave 1 entry, milestone acceptance, or permission to bypass W0-3**, and implies no implementation authorization by this plan. This distinction is repeated in the readiness report and decision summary.
+**Entry-gate clarification (F-02):** The W0-3 condition is now evidenced by PR #75 (merge `d539f815...`) and hosted run `52067333726` (all eight jobs successful); W0-3 no longer blocks Wave 1 entry. Formal **M1/Wave 1 entry and milestone acceptance still require separate explicit implementation authorization and a clean baseline**. Independently scoped work may begin only after separate, explicit Product Owner authorization where prerequisites and safety constraints are satisfied; such limited authorization **does not constitute formal M1/Wave 1 entry or milestone acceptance**, and implies no implementation authorization by this plan. This distinction is repeated in the readiness report and decision summary.
 
 
 ### 7.2 Required Hermes reports
@@ -593,7 +596,7 @@ Each report must contain: task IDs delivered, exact commit SHA/tree, changed pat
 
 ### 7.3 Independent review checkpoints
 
-- **W0**: ChatGPT reviews plan/decision matrix; all 16 Product Owner decisions are approved; W0-3 CI gate remains open and must be evidenced/waived; no implementation proceeds without separate authorization.
+- **W0**: ChatGPT reviews plan/decision matrix; all 16 Product Owner decisions are approved; W0-3 CI gate is evidenced by PR #75/run `52067333726`; no implementation proceeds without separate authorization.
 - **W1**: ChatGPT reviews UI/API acceptance against PRD §25/§26; browser evidence must be from reviewed SHA, not a screenshot claim.
 - **W2**: security/architecture review of email/SMS/privacy/support-access threat model; provider/config validation; consent/deletion policy.
 - **W3**: infrastructure/security/operations review of manifests, TLS/secrets/DB/S3, backup/restore, monitoring and rollback; no production launch by self-approval.
@@ -637,7 +640,7 @@ Proceed to the next wave only when: (a) previous wave’s P0 exit gate is accept
 
 The controlling path is roughly:
 
-**W0-3 CI/verification gate → W3-1 production baseline (D-01 qualified vendor) → W3-2 environments/domain/TLS/secrets/DB/S3 (D-02/D-03/D-04 operational accounts) → W3-3 measured backup drill and W3-4 monitoring (D-10 objectives) → W4-1 acceptance / W4-3 final security-isolation-performance → W4-4 production smoke/GO → W4-5 independent closeout.**
+**W3-1 production baseline (D-01 qualified vendor) → W3-2 environments/domain/TLS/secrets/DB/S3 (D-02/D-03/D-04 operational accounts) → W3-3 measured backup drill and W3-4 monitoring (D-10 objectives) → W4-1 acceptance / W4-3 final security-isolation-performance → W4-4 production smoke/GO → W4-5 independent closeout.**
 
 Real-provider paths (**W2-1 approved D-14 email-only → W2-4 recovery security** and **W2-2 Melipayamak transactional SMS + W2-3 consent/privacy**) are also launch-critical when staging/provider accounts are ready; their interface/design work can start before W3. UI tasks W1-1–W1-7 (including D-12 waitlist and D-08 basic PWA) are a broad parallel track. Approximate sequential critical-path effort is **39–49 engineering-days** including the approved D-12/D-08 planning increments before provider/review waiting; that is an effort-ordering statement, not a delivery date.
 
@@ -655,12 +658,12 @@ Real-provider paths (**W2-1 approved D-14 email-only → W2-4 recovery security*
 - **Parallel A:** W1-1 custom fields, W1-3 services, W1-4 reports, W1-5 Super Admin (create/suspend/reactivate; final retirement pending legal), W1-6 appointments including waiting list, W1-7 responsive/basic PWA — independent on existing APIs/interfaces; sequence only shared navigation/UI review and staging dependencies.
 - **Parallel B:** under approved D-14 email-only and D-03/D-04 adapters, W2-1 real email, W2-2 Melipayamak transactional SMS, W2-3 consent/privacy design, W2-4 recovery security, W2-5 minimum support/security (deployment header verification waits for W3). Provider accounts/sender/domain remain prerequisites; no phone OTP.
 - **Parallel C:** after W3-1, W3-2 environment provisioning can proceed while W3-3 backup tooling/tests and W3-4 monitoring design are prepared; final drill/alerts wait for environment readiness.
-- **Parallel D:** W3-1 production baseline can start once W0-3 is evidenced/waived and the D-01 vendor/region, D-02 domain/DNS and D-10 operational details are qualified; approved decisions alone do not substitute for vendor/legal evidence. Overlap Wave 1/2 but do not wait for every UI task.
+- **Parallel D:** W0-3 is closed; W3-1 production baseline can start once the D-01 vendor/region, D-02 domain/DNS and D-10 operational details are qualified; approved decisions alone do not substitute for vendor/legal evidence. Overlap Wave 1/2 but do not wait for every UI task.
 - **Parallel E:** W4-1 acceptance-matrix automation, W4-2 mobile/Lighthouse, and W4-3 security/performance run against the same frozen candidate; W4-4 and W4-5 are serial approval gates.
 
 ### 8.5 Minimum viable public launch scope
 
-**In scope:** approved D-01–D-16 decisions; Wave 0 baseline/CI gate evidence (W0-3 currently open); all Wave 1 P0 tasks, **including D-12 waitlist and D-08 basic PWA**; all Wave 2 P0 tasks under **D-14 email-only** and **D-04 Melipayamak transactional-only**; all Wave 3 P0 tasks; all Wave 4 P0 gates. W1-8 (D-13 operational financial records/receipts/reports/export) is mandatory **P0** and not deferrable. P1 items (W1-2 CRM import/export, W1-9 categories/tags) should be completed before launch if capacity permits; if deferred, the product owner must record an explicit accepted deferral and confirm it does not leave a §26 criterion or legal obligation unmet. Basic PWA is **in scope** (approved D-08 Option B); advanced PWA is Phase 3 and excluded. No Phase 2/3 feature is required for initial public launch.
+**In scope:** approved D-01–D-16 decisions; Wave 0 baseline/CI gate evidence (W0-3 closed: PR #75; run `52067333726`); all Wave 1 P0 tasks, **including D-12 waitlist and D-08 basic PWA**; all Wave 2 P0 tasks under **D-14 email-only** and **D-04 Melipayamak transactional-only**; all Wave 3 P0 tasks; all Wave 4 P0 gates. W1-8 (D-13 operational financial records/receipts/reports/export) is mandatory **P0** and not deferrable. P1 items (W1-2 CRM import/export, W1-9 categories/tags) should be completed before launch if capacity permits; if deferred, the product owner must record an explicit accepted deferral and confirm it does not leave a §26 criterion or legal obligation unmet. Basic PWA is **in scope** (approved D-08 Option B); advanced PWA is Phase 3 and excluded. No Phase 2/3 feature is required for initial public launch.
 
 **Minimum launch evidence:** 20/20 VERIFIED criteria including D-12 waiting list and D-08 basic-PWA evidence; real email-only D-14 verification/recovery and Melipayamak transactional SMS staging evidence (real delivery, fail-closed config, no phone OTP); current measured backup/restore drill against D-10 target objectives plus monitoring/alerts/named incident owner; staging/production smoke; mobile Lighthouse ≥90/360px; security/DAST/isolation gates; D-06/D-15/D-16 privacy/consent/deletion/retention/export approved data classes/legal terms; minimum D-09 support-access default-deny/no-export; staging/production rollback exercise; ChatGPT release approval. **Do not launch with any criterion unaccounted or any P0 blocker open.**
 
@@ -691,7 +694,7 @@ This revision is documentation-only. It preserves the 20/20 PRD §26 gate, the 1
 
 **Planning-only confirmation:** This plan introduces no product source changes, branches, commits, PRs, CI runs, merges, fixture operations or credential access. The product baseline remains `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5`; Group 4 remains protected and excluded. The plan and its manifest are published only in `ehssanehs/Gpt`.
 
-## 10. Revision 3 — approved Wave 0 decisions incorporated
+## 10. Revision 3 — approved Wave 0 decisions incorporated (historical record, superseded by Revision 5)
 
 This revision is documentation-only and preserves the Revision 2 historical section above (including its then-unresolved decision statements) as history. The approved decisions are authoritative in section 5 and the Wave 0 decision record.
 
@@ -706,7 +709,7 @@ This revision is documentation-only and preserves the Revision 2 historical sect
 - **Estimate effect:** approved D-12 waiting list (+3–4 estimated days) and D-08 basic-PWA increment (+1–2 estimated days) raise the baseline 131.5-day plan to an [Assumption] post-decision range of 135.5–137.5 days pending re-estimation; D-14 email-only removes the contingent phone/dual-channel +4–6 days.
 - **Boundaries preserved:** no product source/test/schema/infrastructure/CI/branch/commit/PR/tag changes; no CI execution; no Group 4 or protected fixture access; 20/20 acceptance gate and Phase 2/3 exclusion preserved.
 
-## 11. Revision 4 — F-01/F-02 final-readiness remediation
+## 11. Revision 4 — F-01/F-02 final-readiness remediation (historical record, superseded by Revision 5)
 
 This documentation-only revision resolves only the two approved independent-review findings; no product implementation is authorized and no additional product-owner decision is introduced.
 
@@ -714,3 +717,16 @@ This documentation-only revision resolves only the two approved independent-revi
 - **F-02 — limited independent work vs formal M1 entry:** independently scoped work may begin only after separate, explicit Product Owner authorization where prerequisites/safety constraints are satisfied; this is **not** formal M1/Wave 1 entry or milestone acceptance and does not bypass W0-3. Formal M1/Wave 1 entry and milestone acceptance remain blocked until W0-3 is evidenced complete or explicitly waived by the Product Owner. This plan implies no implementation authorization.
 - **Consistency:** decision summary, readiness report and manifest were updated with the same F-01/F-02 language; D-13 operational vs fiscal distinction preserved; 20/20 gate unchanged.
 - **Final consistency reconciliation:** all current Wave 0 documents consistently classify W1-8 as mandatory P0, exclude customer-debt management from execution scope, and identify Revision 4 as the governing plan; historical pre-decision material remains visibly marked as superseded/unauthorized.
+
+## 12. Revision 5 — Wave 0 closure and Wave 1 entry-gate reconciliation
+
+This documentation-only revision reconciles Wave 0 closure and Wave 1 entry-gate status with independently verified GitHub evidence; it does not authorize implementation, deployment, pilot or launch.
+
+- **W0-1 — baseline preparation:** complete/accepted as recorded in §7.1; baseline snapshot and protected-worktree protections preserved; no product source diff.
+- **W0-2 — Product Owner decisions:** complete — D-01–D-16 are APPROVED with their exact constraints; unresolved legal/operational details remain as recorded and are not silently resolved.
+- **W0-3 — verification gates:** complete — PR #75 `MERGED` at `2026-12-27T11:50:39Z`; merge commit `d539f815eef52b14611e6145c09aa747aa88005d`; main tree `ec719e11777bb726a9f0a8204574a5592dcc2f53`; parents `e208cfc4...` and `c714bc8e...`; hosted `workflow_dispatch` run `52067333726` on `c714bc8e...` completed `SUCCESS`, all 8 jobs passing (six pre-existing jobs, `backup-tests`, `m18-platform-integration`, with M18 57/57 tests passing).
+- **Wave 0 final closure:** complete based on W0-1, W0-2 and W0-3 evidence. Remaining qualifications do not reopen W0-3: legal/operational details, provider/hosting readiness and later-wave evidence remain unresolved.
+- **Formal Wave 1 entry:** not authorized by Wave 0 closure. Formal M1/Wave 1 entry and milestone acceptance still require a separate explicit implementation authorization and a clean baseline; limited independent work still requires separate authorization and is not formal entry.
+- **Launch posture:** production readiness is not claimed; all 20 PRD §26 criteria remain required and current implementation status remains **10 VERIFIED / 9 PARTIALLY VERIFIED / 1 NOT VERIFIED**. No production deployment, pilot, public launch, provider activation or destructive action is authorized.
+- **Historical status note:** statements in §§10–11 that W0-3 was open are superseded by this Revision 5 record; those sections remain revision history.
+- **Evidence package:** `MVP-wave-0-final-closure-and-wave-1-entry-gate-report.md` and its companion manifest; current core documents are packet, summary, readiness report and this plan.

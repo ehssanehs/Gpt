@@ -1,10 +1,10 @@
 # MVP Wave 0 — Product Owner Decision Summary
 
-**Date (UTC):** `2026-12-26T21:32:04Z`  
-**Revision:** Wave 0 consolidation plus F-01/F-02 final-readiness remediation and final consistency reconciliation — all 16 decisions APPROVED; D-13/W1-8 mandatory P0; customer-debt management excluded; limited work ≠ formal M1 entry.  
-**Status:** decisions approved; **implementation is not authorized**. Operational, legal, vendor and technical details listed below remain unresolved where stated.  
-**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md` (Revision 4 — governing plan; historical revisions remain in the plan history).  
-**Verified product baseline:** `ehssanehs/beauty-platform` `main` = `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (tree `afdf07984a62bedfcdec813225a339479c3de454`), existing CI run `51948729140` success; PR #74 merged at this commit.  
+**Date (UTC):** `2026-12-27T16:27:03Z`  
+**Revision:** Wave 0 closure reconciliation — all 16 decisions APPROVED; W0-3 closed by PR #75/hosted run; Wave 0 closure complete; formal Wave 1 entry still separately authorized.  
+**Status:** decisions approved and Wave 0 preparation/closure complete; **implementation is not authorized** and production/pilot/public launch readiness is not claimed. Operational, legal, vendor and technical details listed below remain unresolved where stated.  
+**Governing plan:** `ehssanehs/Gpt/docs/beauty-platform/MVP-completion-execution-plan.md` (Revision 5 — governing plan; historical revisions remain in the plan history).  
+**Verified product baseline:** `ehssanehs/beauty-platform` `main` = `d539f815eef52b14611e6145c09aa747aa88005d` (PR #75 merge; tree `ec719e11777bb726a9f0a8204574a5592dcc2f53`), hosted CI run `52067333726` on `c714bc8e...` SUCCESS (8/8 jobs); prior run `51948729140` on `e208cfc4...` remains historical baseline evidence.  
 **Detailed decision record:** `MVP-wave-0-product-owner-decision-packet.md`. **Readiness/traceability:** `MVP-wave-0-final-readiness-report.md`.  
 **Documentation-only:** no product source, tests, migrations, infrastructure, CI, branches, commits, PRs, tags or credentials were changed; no Group 4 file was inspected or modified.
 
@@ -164,17 +164,19 @@ Each block separates the **Product Owner-approved decision**, **implementation c
 
 ## 4. Wave 1 readiness summary
 
-**F-02 distinction:** Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied. Such limited authorization **does not constitute formal M1/Wave 1 entry, milestone acceptance, or permission to bypass W0-3**. **Formal M1/Wave 1 entry and milestone acceptance remain blocked until W0-3 is evidenced complete or explicitly waived by the Product Owner.** No implementation authorization is implied by this summary or the approved decisions.
+**F-02 distinction:** Independently scoped work may begin only after separate, explicit Product Owner authorization where its prerequisites and safety constraints are satisfied. Such limited authorization **does not constitute formal M1/Wave 1 entry or milestone acceptance**. The W0-3 condition is now evidenced by PR #75 (merge `d539f815...`) and hosted run `52067333726` (all eight jobs successful); formal M1/Wave 1 entry and milestone acceptance still require separate explicit implementation authorization and a clean baseline. No implementation authorization is implied by this summary or the approved decisions.
 
 **D-13/F-01:** W1-8 is mandatory **P0** (not optional, capacity-dependent or deferrable) and covers all approved D-13 Option A capabilities: operational income/expense records, amount/date/category/description, optional receipt/invoice image attachment, basic income/expense/operational-profit reports and simple accounting-review export, with no claim of legally compliant tax invoices/official fiscal documents. Customer-debt management is outside approved D-13/MVP scope.
 
-**Readiness:** decisions are approved, but W0-3 verification/CI gate (backup tests and M18 platform integration in CI) is not evidenced in current main CI; W1-2 final export policy/data classes and W1-5 final retirement require legal specification, and W2/W3 provider/hosting work depends on operational accounts and evidence. See `MVP-wave-0-final-readiness-report.md` for the Wave 1 backlog, dependencies, critical path and 20-criterion traceability.
+**Readiness:** W0-3 verification/CI gate is closed (backup and M18 jobs passed in hosted run `52067333726`; PR #75 merged at `d539f815...`), but W1-2 final export policy/data classes and W1-5 final retirement require legal specification, and W2/W3 provider/hosting work depends on operational accounts and evidence. Formal Wave 1 entry remains separately authorized; production/pilot/public launch is not authorized.
+
+**Wave 0 closure:** W0-1 baseline preparation accepted; W0-2 D-01–D-16 approved; W0-3 closed by PR #75 merge `d539f815...` and hosted run `52067333726`; Wave 0 preparation/closure is complete. This does not authorize Wave 1 implementation, deployment, pilot or public launch. See `MVP-wave-0-final-readiness-report.md` for the Wave 1 backlog, dependencies, critical path and 20-criterion traceability.
 
 ## 5. Evidence and approval status
 
-- **Approved:** D-01–D-16 per Product Owner consolidation brief recorded on this revision; governing plan Revision 4 remains approved. Melipayamak provider selection was already final and remains final.
+- **Approved:** D-01–D-16 per Product Owner consolidation brief recorded on this revision; governing plan Revision 5 remains approved. Melipayamak provider selection was already final and remains final.
 - **Not approved by this summary:** implementation, pilot/public launch, live provider activation, vendor/hosting selection, production infrastructure, legal policies, destructive deletion, any unresolved parameter listed above.
-- **Evidence baseline:** `ehssanehs/beauty-platform` PR #74 merge commit `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5`; CI run `51948729140` conclusion SUCCESS; current main remains this SHA. Existing tests are implementation/integration evidence unless separately browser/production-verified.
+- **Evidence baseline:** `ehssanehs/beauty-platform` PR #75 merge commit `d539f815eef52b14611e6145c09aa747aa88005d`; hosted CI run `52067333726` on `c714bc8e...` conclusion SUCCESS (8/8 jobs); current main is `d539f815...`. Existing tests remain implementation/integration evidence unless separately browser/production-verified; production readiness is not claimed.
 - **Historical record:** pre-decision options/recommendations and the earlier remediation report remain in Git history and in the packet's historical sections; this summary supersedes their recommendation status.
 
 **End of decision summary.** Approved decisions do not authorize implementation, deployment, provider activation or launch.
