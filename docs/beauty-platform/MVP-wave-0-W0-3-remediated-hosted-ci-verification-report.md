@@ -12,7 +12,7 @@
 **Overall conclusion:** **SUCCESS**  
 **Run started:** `2026-12-27T06:12:54Z`  
 **Run completed:** `2026-12-27T06:17:21Z`  
-**Publication commit reference for this report:** `CI_REMEDIATED_RUN_REPORT_PUBLICATION_COMMIT_PENDING` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
+**Publication commit reference for this report:** `e7f97f55ee7a1c2375487a483418dd50abe29cb6` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-remediated-hosted-ci-verification-report.sha256`  
 **Boundary:** exactly one dispatch was performed against the authorized SHA. No retry, rerun, second dispatch, merge, source change, push, branch change, or workflow-trigger change was made. No Group 4 file or primary fixture credential was accessed.
 
