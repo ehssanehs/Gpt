@@ -14,7 +14,7 @@
 **PR URL:** `https://github.com/ehssanehs/beauty-platform/pull/75`  
 **PR state:** `OPEN`, mergeable, not merged (`mergedAt: null`)  
 **Product `main` after publication:** still `e208cfc4f182a1b4ca69fb8e8a8dec72eb4007f5` (not merged)  
-**Publication commit reference for this report:** `AUDIT_PUBLICATION_COMMIT_PENDING` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
+**Publication commit reference for this report:** `5484fa1283321b7e569cefd4e85bcc382f1b66fc` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-commit-push-pr-report.sha256`  
 **Boundary:** exact three-file product commit and push only; no merge, no GitHub Actions run or dispatch, no Wave 1 implementation, formal M1 entry, deployment, provider activation, destructive deletion, production data access, Group 4 access, or primary fixture credential access.
 

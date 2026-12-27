@@ -1,0 +1,9 @@
+manifest: docs/beauty-platform/MVP-wave-0-W0-3-commit-push-pr-report.sha256
+scope: W0-3 commit, push, and PR publication report
+note: manifest does not self-reference its own hash; publication bytes are checked after commit
+verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
+documents:
+  - path: docs/beauty-platform/MVP-wave-0-W0-3-commit-push-pr-report.md
+    bytes: 6957
+    sha256: fd7a0c24b0648ce3cc194a89cdb56d47363c9bface46e4f0fbd3c97ab2d785b4
+    github_blob_sha1: 24687b2bf8d6d557bd47758372a3c5a549f3dccc
