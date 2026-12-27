@@ -1,0 +1,29 @@
+manifest: docs/beauty-platform/MVP-wave-0-final-closure-and-wave-1-entry-gate-report.sha256
+scope: Wave 0 final closure and Wave 1 entry-gate reconciled package
+note: manifest does not self-reference its own hash; publication bytes are checked after commit
+verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
+documents:
+  - path: docs/beauty-platform/MVP-completion-execution-plan.md
+    bytes: 123962
+    sha256: 23e59eff39cedca4b6c024f360b165799fa53cc00c514a5332c1e7f7af73a421
+    github_blob_sha1: c70f17267a321e031d80bb1501315e0e57169df4
+  - path: docs/beauty-platform/MVP-wave-0-decision-summary.md
+    bytes: 31412
+    sha256: b626768261813f3b537f23d819bf3f4f53f908054517d2a03f5ac518155f351a
+    github_blob_sha1: a81f1b54cdb0367076e96bdc9401021eb1051acf
+  - path: docs/beauty-platform/MVP-wave-0-product-owner-decision-packet.md
+    bytes: 156754
+    sha256: 6ea76843b8f8e315aea255d9cc253aca79d0730928f5f4ad4c086a6909591d90
+    github_blob_sha1: 49b58a9ee28d05ab053c699ffd547f012c0c8380
+  - path: docs/beauty-platform/MVP-wave-0-final-readiness-report.md
+    bytes: 33002
+    sha256: ebfba93bfb52f26f5ff85ef3da19e841fdabdc7128bc3bc362772c83821f42d9
+    github_blob_sha1: 930a9953ab1200d3a974f9f3e954a19d26ead70e
+  - path: docs/beauty-platform/MVP-acceptance-and-production-launch-readiness-assessment.md
+    bytes: 44109
+    sha256: 8b419bc5fead085c8540b38cf62e3f3e4bfcf82748073985c4451ff11974c940
+    github_blob_sha1: 2e6bc9864332a378b81149a046cd4b84ed729ad7
+  - path: docs/beauty-platform/MVP-wave-0-final-closure-and-wave-1-entry-gate-report.md
+    bytes: 11096
+    sha256: 0b1ab005d9186a2ccf3b78e2d1d40da1f30a8179e7cd7b8275d7b996a3f69aaf
+    github_blob_sha1: 6fc4af97d50f9359ffae52817ae66f19af9f8537

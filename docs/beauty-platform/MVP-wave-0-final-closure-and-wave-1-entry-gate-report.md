@@ -4,7 +4,7 @@
 **Task:** documentation-only reconciliation of Wave 0 closure and Wave 1 entry-gate status with independently verified GitHub evidence.  
 **Product repository:** `ehssanehs/beauty-platform`  
 **Reporting repository:** `ehssanehs/Gpt`  
-**Publication commit reference for this report:** `FINAL_CLOSURE_PUBLICATION_COMMIT_PENDING` (initial publication; final report/manifest update in the immediately subsequent commit)  
+**Publication commit reference for this report:** `5bde6b3244b2b4ba4fb734ccdc628d0e9c5093d7` (initial publication; final report/manifest update in the immediately subsequent commit)  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-final-closure-and-wave-1-entry-gate-report.sha256`  
 **Boundary:** documentation-only. No product repository code, tests, schemas, migrations, infrastructure, configuration, or application changes were made. No Wave 1 implementation, CI dispatch/rerun, product branch/commit/push/PR/merge, production deployment, pilot, provider activation, or launch action was performed. No Group 4 file or primary fixture credential was accessed.
 
