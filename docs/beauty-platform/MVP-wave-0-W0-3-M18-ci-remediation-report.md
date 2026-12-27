@@ -11,7 +11,7 @@
 **Changed file:** `.github/workflows/ci.yml` only.  
 **Local M18 result:** **4 files / 57 tests passed, 0 failed, exit 0.**  
 **Hosted CI status:** not rerun; no dispatch was performed.  
-**Publication commit reference for this report:** `M18_REMEDIATION_REPORT_PUBLICATION_COMMIT_PENDING` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
+**Publication commit reference for this report:** `6569711413663badec68e3cb730bab7dbe2624a2` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-M18-ci-remediation-report.sha256`  
 **Boundary:** local implementation and verification only. No product commit, push, PR update, merge, GitHub Actions dispatch/rerun, source-code change, test change, schema change, migration change, runtime configuration change, Group 4 access, or primary fixture credential access was performed.
 
