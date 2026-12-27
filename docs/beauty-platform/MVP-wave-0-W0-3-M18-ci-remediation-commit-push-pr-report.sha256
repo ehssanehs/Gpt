@@ -1,0 +1,9 @@
+manifest: docs/beauty-platform/MVP-wave-0-W0-3-M18-ci-remediation-commit-push-pr-report.sha256
+scope: W0-3 M18 CI remediation commit, push, and PR update report
+note: manifest does not self-reference its own hash; publication bytes are checked after commit
+verification_method: local_sha256_vs_git_committed_blob_vs_github_raw_after_publication
+documents:
+  - path: docs/beauty-platform/MVP-wave-0-W0-3-M18-ci-remediation-commit-push-pr-report.md
+    bytes: 7651
+    sha256: c653f8b1e68d8bbf45739a98b83187b37313c47626806829eef3a281d890b4a9
+    github_blob_sha1: 9bfd73863a45ac9ed6119c85c2a7a3d1524f776b

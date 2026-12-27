@@ -12,7 +12,7 @@
 **PR state after update:** `OPEN`, not merged  
 **PR URL:** `https://github.com/ehssanehs/beauty-platform/pull/75`  
 **Hosted CI status:** **not rerun**; only the earlier run `52046042942` remains.  
-**Publication commit reference for this report:** `M18_PUBLICATION_REPORT_COMMIT_PENDING` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
+**Publication commit reference for this report:** `353c49c044b3f01e3d68aa55c4556d6883b4eb03` (recorded by the initial publication commit; final report/manifest update in the immediately subsequent commit)  
 **Companion manifest:** `docs/beauty-platform/MVP-wave-0-W0-3-M18-ci-remediation-commit-push-pr-report.sha256`  
 **Boundary:** commit and push of the exact approved remediation file only; no merge, no GitHub Actions dispatch/rerun/retry, no tag, no branch deletion, no force push, no Group 4 access, no primary fixture credential access, and no Wave 1 implementation, production deployment, provider activation, or launch.
 
