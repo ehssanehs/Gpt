@@ -36,6 +36,32 @@ debugging 1); 16/16 task attempts `SUCCEEDED` (zero failed attempts); 63 PASS / 
 Model/provider used: OpenRouter, `deepseek/deepseek-v4.1-flash-1214` for `developer` and `debugging` roles,
 `qwen/qwen4-35b-a3b` for all other roles — no free-tier models.
 
+## 2b. GitHub delivery end-to-end (repository-backed run)
+
+Run `cmy8fje2f000bo13ln9wuz1ba` (project `cmy8fje010003o13lh6fj2s5z`, repository
+`ehssanehs/nidkit-e2e-my8fjasf`) exercised the GitHub leg: a real repository was created with an initial
+README, registered through `PUT /api/v1/projects/:id/github`, and the run produced a branch and a pull request.
+
+- Timeline 08:14:02 → 08:27:40 UTC (13m38s); stages REQUEST_ANALYSIS skipped start → PRODUCT_REQUIREMENTS
+  08:14:02 → ARCHITECTURE 08:14:13 → TASK_DECOMPOSITION 08:14:23 → IMPLEMENTATION 08:14:33 → TESTING 08:18:19 →
+  INDEPENDENT_REVIEW 08:20:15 → SECURITY_REVIEW 08:23:12 → gate 1 at 08:23:47 with 13 blocking findings →
+  remediation → gate 2 at 08:26:44 with 5 → gate 3 at 08:27:29 with 0 → GITHUB_PULL_REQUEST 08:27:30 →
+  OWNER_APPROVAL (approved) → COMPLETED 08:27:40.
+- 13 tasks DONE, 74 cost rows, $0.0570; branch `orchestrator/run-n9wuz1ba`, commit
+  `8ecc735f823f20734c9d15bede1cee83d88b7291`, PR
+  https://github.com/ehssanehs/nidkit-e2e-my8fjasf/pull/1 with 7 files (README.md, nidkit/__init__.py,
+  nidkit/__main__.py, nidkit/cli.py, nidkit/slug.py, tests/test_cli.py, tests/test_slugify.py).
+- Forced by this work: `githubPullRequest` used to open a PR from a branch that was never created. It now
+  commits the accumulated workspace through the Git Data API (`createTree` with `base_tree`, `createCommit`,
+  `createBranch` / `updateRef`) before opening the PR, and repo-backed attempts seed from the previous
+  successful attempt's workspace so the run accumulates on top of the clone.
+- Delivered code was checked out from the branch and executed on the host: `python3 -m nidkit --version` →
+  `0.1.0`, `python3 -m nidkit --slug "Hello, World!"` → `hello-world`,
+  `python3 -m unittest discover -s tests` → 21 tests OK.
+- Commits: `f26a064` (feature), `db55a0b` (changelog). New regression tests:
+  `tests/workflow/github-delivery.test.ts` and the GithubClient wire-format additions in
+  `tests/recovery/recovery.test.ts`.
+
 ## 3. Defects fixed in this pass
 
 **Verification evidence is command-agnostic and reproducible.**
